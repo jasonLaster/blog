@@ -1,0 +1,103 @@
+import { postMetadata } from "../../utils/metadata";
+
+export const metadata = postMetadata({
+  title: "Running a portfolio of coding agents",
+  description:
+    "Setting up one portfolio manager and long-lived workstream managers in T3 Code to run parallel agent work on OnCo.",
+  date: "2026-12-21",
+  categories: ["Agents"],
+});
+
+Running one coding agent at a time is straightforward. Running several parallel tracks of work is a different problem.
+
+I'm building OnCo, an open oncology reference, and there are always multiple streams of work moving at once: ingestion, schema backfill, a schema-v4 exploration lead, and others. Managing each thread by hand quickly turns into full-time supervision.
+
+So I set up a portfolio of agent work in T3 Code. Instead of me steering every worker, I run one long-lived portfolio manager thread at the top, long-lived workstream managers underneath it, and short-lived workers below them.
+
+## The structure
+
+The hierarchy has three layers:
+
+- **One portfolio manager.** A single long-lived thread that looks across the whole project, tracks priorities, and coordinates resources.
+- **Long-lived workstream managers.** Each major track—such as ingestion, schema backfill, or a schema-v4 exploration lead—gets its own persistent manager.
+- **Short-lived workers.** Workstream managers don't do all the grinding in their own threads. They hand bounded jobs to short-lived workers and collect the results.
+
+The portfolio itself is simple. It's a few small local files paired with [a small local web app](https://github.com/jasonLaster/portfolio) so I can see what's going on at a glance.
+
+The files and app hold five things:
+
+- **Workstreams** with goals and priorities.
+- **A PRD-style page per workstream** covering the problem, goals, how we will know it's working, and not-goals.
+- **Milestones** that each workstream manager writes and maintains itself.
+- **An append-only decision log** with a reason recorded for every decision.
+- **A rules file** that the portfolio manager reads before acting.
+
+![Overview of workstreams showing priority, state, goal, progress, shipped per day, agent time, and models](/portfolio-manager/overview.png)
+
+*The portfolio overview: priority, state, goal, progress, shipped per day, agent time, and models for each workstream.*
+
+![A single workstream page showing problem, goals, not goals, and milestones](/portfolio-manager/workstream.png)
+
+*A workstream page with its problem statement, goals, not-goals, and manager-owned milestones.*
+
+## How it runs
+
+The portfolio manager does not poll in a loop. Polling wastes tokens and creates noise. Instead, it wakes on events—a small watcher fires a webhook when something changes—and on a slow timer to check the broader state of the portfolio.
+
+When it wakes up, it reads provider quota and paces work against it. The web app shows a projected schedule alongside a seven-day history of agent hours per workstream, which makes it easier to see where capacity is going.
+
+![Projected schedule and a 7-day history of agent hours per workstream](/portfolio-manager/schedule.png)
+
+*Projected schedule and a seven-day history of agent hours per workstream.*
+
+I set the priorities, and I can pause or close whole workstreams whenever I want to speed up the one that matters most. Within those priorities, the portfolio manager can reorder work and reallocate effort on its own, then tell me afterwards.
+
+The operating policy is four words: **decide, act, log, report.** The manager only escalates to me for serious risk:
+
+- Data loss
+- Wrong patient-facing content
+- Secrets
+- Irreversible changes
+- Spend beyond caps
+
+Everything else it handles and writes down in the decision log.
+
+For shared published data, we keep coordination boring: one writer at a time. Rather than letting parallel tracks collide, managers hand the writer back and forth.
+
+## Model sizing and stop rules
+
+Running multiple managers and workers means token cost adds up fast if every step uses the biggest model. I split models by role:
+
+- **A strong model** plans and reviews.
+- **Small models** handle the high-volume work.
+- **Medium effort** is the default.
+
+Cheap models don't ship unchecked. They get script checks for anything deterministic, plus a stronger reader to review their output.
+
+More importantly, managers get stop rules instead of close supervision. A good stop rule tells a manager exactly when to halt without asking me whether things look okay.
+
+For example, a data backfill had a stop rule: stop if serious errors pass 2% of audited values. That rule tripped several times. Each time it stopped, the manager landed only the audited values, added a script check to catch the failure mode, and kept the rest out. Over time, we refined the rule itself so a single-cause spike no longer stalls everything waiting on me.
+
+## What went wrong
+
+A setup like this surfaces problems you don't hit with a single chat thread. Several things broke along the way:
+
+- **Retired managers kept waking up.** Old queued messages kept firing into a manager that had already been retired.
+- **Long context got more expensive than the work.** One manager's conversation grew so long that its context cost more tokens than the actual batch work it was coordinating. We moved the per-batch loop into a fresh runner thread.
+- **Relayed approvals got rejected.** A worker refused to delete files because it could not verify a relayed approval. Annoying in the moment, but reasonable behavior for an agent.
+- **We outran quota.** Even with pacing, we ran faster than quota allows.
+- **Worktrees filled the disk.** Spawning short-lived workers in their own worktrees eventually filled up the disk.
+- **Estimates are still missing.** Many workstreams still show "no estimate" in the tracker.
+
+None of these are fatal, and most of them are straightforward operational problems once you see them. They're just the kind of thing you only discover by letting the system run.
+
+## What I'd keep
+
+A few habits made the biggest difference in getting this to work without constant check-ins:
+
+- **Write the goal and problem first.** A short PRD-style page with clear not-goals gives a workstream manager enough context to make local calls without drifting.
+- **Let managers own their milestones.** They're closer to the work than I am, and having them maintain their own milestones keeps the plan connected to reality.
+- **Log reasons.** Recording why a decision was made in an append-only log makes it easy to audit what happened while I wasn't watching.
+- **Make rules explicit.** If the stop rules and escalation boundaries are clear enough, the manager doesn't need to ask permission at every turn—it can just decide, act, log, and report.
+
+The [Portfolio app](https://github.com/jasonLaster/portfolio) and both skills—[`portfolio-manager`](https://github.com/jasonLaster/portfolio/blob/main/skills/portfolio-manager/SKILL.md) and [`workstream-manager`](https://github.com/jasonLaster/portfolio/blob/main/skills/workstream-manager/SKILL.md)—live in the same repo if you want to try the setup yourself.
