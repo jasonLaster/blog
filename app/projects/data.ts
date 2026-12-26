@@ -90,9 +90,9 @@ export const projects: Project[] = [
     href: "https://bart.jlast.io",
   },
   {
-    title: "Onco Twitter",
-    description: "The oncology accounts I follow",
-    category: "Health",
-    href: "https://twitter.jlast.io",
+    title: "Followers",
+    description: "Browse my Twitter followers",
+    category: "Data",
+    href: "https://followers.jlast.io",
   },
 ];
