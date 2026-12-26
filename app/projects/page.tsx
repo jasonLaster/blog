@@ -17,56 +17,31 @@ const groups = [
 // Same rows as the posts list: title and description, then category.
 function ProjectsList({ projects }: { projects: Project[] }) {
   return (
-    <div className="border-t border-zinc-100 dark:border-zinc-800">
-      {/* Desktop version */}
-      <div className="hidden md:block">
-        {projects.map((project) => (
+    <ul className="border-t border-zinc-100 dark:border-zinc-800">
+      {projects.map((project) => (
+        <li key={project.href}>
           <a
-            key={project.href}
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-row space-x-2 border-b border-zinc-200 dark:border-zinc-800 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="block border-b border-zinc-200 py-3 hover:bg-zinc-100 md:flex md:gap-2 md:py-2 dark:border-zinc-800 dark:hover:bg-zinc-800"
           >
-            <p className="grow pl-1">
+            <p className="mb-1 md:mb-0 md:grow md:pl-1">
               <span className="text-neutral-900 dark:text-neutral-100 tracking-tight">
                 {project.title}
               </span>
-              <span className="text-neutral-500 dark:text-neutral-400">
-                {" — "}
+              <span className="block text-sm text-neutral-500 md:inline md:text-base dark:text-neutral-400">
+                <span className="hidden md:inline">{" — "}</span>
                 {project.description}
               </span>
             </p>
-            <p className="text-neutral-400 dark:text-neutral-400 w-[90px] shrink-0 text-sm self-center pl-1">
+            <p className="text-sm text-neutral-500 md:w-[90px] md:shrink-0 md:self-center md:pl-1 dark:text-neutral-400">
               {project.category}
             </p>
           </a>
-        ))}
-      </div>
-
-      {/* Mobile version */}
-      <div className="block md:hidden">
-        {projects.map((project) => (
-          <a
-            key={project.href}
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block border-b border-zinc-200 dark:border-zinc-800 py-3 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-          >
-            <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
-              {project.title}
-            </p>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-1">
-              {project.description}
-            </p>
-            <div className="text-sm text-neutral-400 dark:text-neutral-400">
-              {project.category}
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -37,6 +37,11 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Project rows wrap on small screens, so the directory can fit narrower phones. */
+html:has(#projects-heading) {
+  min-width: 0;
+}
+
 body {
   text-rendering: optimizeLegibility;
 }
