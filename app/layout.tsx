@@ -7,6 +7,9 @@ import { Metadata } from "next";
 import { Footer } from "@/app/components/Footer";
 import { isProjectsPageEnabled } from "@/app/lib/feature-flags";
 import { themeEffect } from "@/app/theme-effect";
+import { QuickJump, type Destination } from "./components/QuickJump";
+import { getBlogPosts } from "./utils/post";
+import { projects } from "./projects/data";
 import { ThemeToggle } from "@/app/theme-toggle";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -41,12 +44,26 @@ export const metadata: Metadata = {
   },
 };
 
-function Header() {
+async function Header() {
   const projectsPageEnabled = isProjectsPageEnabled();
+  const destinations: Destination[] = (await getBlogPosts())
+    .sort((a, b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt))
+    .map(({ slug, metadata }) => ({
+      title: metadata.title,
+      kind: metadata.note ? "Note" : "Post",
+      href: `/posts/${slug}`,
+      standalone: metadata.standalone,
+    }));
+
+  if (projectsPageEnabled) {
+    for (const { title, href } of projects) {
+      if (href) destinations.push({ title, href, kind: "Project" });
+    }
+  }
 
   return (
     <div className="flex flex-col gap-4 mb-8">
-      <div className="flex  justify-between gap-4">
+      <div className="flex flex-wrap justify-between gap-4">
         <Link
           className="font-bold text-zinc-900 dark:text-zinc-200 text-lg"
           href="/"
@@ -54,6 +71,7 @@ function Header() {
           Jason Laster
         </Link>
         <div className="flex gap-4 align-middle items-center text-sm text-zinc-500">
+          <QuickJump destinations={destinations} />
           <ThemeToggle />
           <Link
             className="hover:text-zinc-700 dark:hover:text-zinc-300"
