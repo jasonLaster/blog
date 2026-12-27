@@ -10,9 +10,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Woodshop",
-    description: "Photo essays about the furniture I’ve made",
+    description: "Furniture I’ve made, work in progress and ideas",
     category: "Woodworking",
     href: "https://woodshop.jlast.io",
+    starred: true,
   },
   {
     title: "Puzzle stool",
