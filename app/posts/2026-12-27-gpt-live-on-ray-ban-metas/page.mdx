@@ -1,0 +1,124 @@
+import { postMetadata } from "../../utils/metadata";
+import Setup from "./Setup";
+
+export const metadata = postMetadata({
+  title: "GPT-Live on my Ray-Ban Metas",
+  description:
+    "How to stream video from Ray-Ban Meta glasses to GPT-Live through an iPhone, and what went wrong ten minutes in.",
+  date: "2026-12-27",
+  categories: ["AI"],
+});
+
+I wanted to learn how to use my sewing machine. Specifically, I wanted someone to watch me thread it and say “Wait, you missed a hook.”
+
+I have a pair of Ray-Ban Metas I bought at Target two years ago. I can ask Vesper, my agent in the Muse app, to take a picture and tell me if I've threaded the machine correctly.
+
+The problem is I have to know when to ask. A photo can show me the thread is loose. Did I miss the hook or did the thread slip off when I pulled it tight?
+
+<figure className="my-6">
+  <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white">
+    <img src="/glasses-live/frames.jpg" width="960" height="836" className="w-full" alt="Caramel Ray-Ban Meta glasses with the camera in the front corner of the frame." />
+    <img src="/glasses-live/camera.jpg" width="960" height="836" className="w-full" alt="Close-up of the 12-megapixel ultra-wide camera just above the lens." />
+  </div>
+  <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+    That little circle in the corner of the frame is the camera. Images from [Meta](https://about.fb.com/news/2023/09/new-ray-ban-meta-smart-glasses/).
+  </figcaption>
+</figure>
+
+Meta has a feature called [Live AI](https://www.meta.com/help/ai-glasses/894093646030348/) that keeps the camera on as you talk. The catch is that [you have to switch from Muse to Meta AI](https://www.meta.com/help/ai-glasses/1391796469223757/) to use it. I wanted to see what it would be like to give GPT-Live that same view and tell it how to coach me.
+
+The sewing machine was just my excuse. I could use the same help with plumbing, lying under the sink trying to remember which way the washer went in. Or woodworking, when I want a second set of eyes on a table base before I glue it up.
+
+Or, you know, just to recreate the movie *Her*.
+
+I could prop my phone up next to the sewing machine and start a video chat. But the second I leaned in to get a better look, the camera would have a great view of the back of my head.
+
+So I tried [Glasses Live](https://github.com/ytolba/glasses-live), an open source iPhone app that streams video and audio from the glasses to OpenAI's [GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1.2). When I lean in, the camera comes with me.
+
+**My setup overheats and the session stops after about ten minutes.** That's roughly enough time for me to figure out which of the little hooks we're talking about.
+
+<Setup />
+
+## What you'll need
+
+- Ray-Ban Meta glasses running firmware v130 or later, their charging case and an iPhone running iOS 17.2 or later with the Meta AI app (v302 or later).
+- A Mac with Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+- A free, verified [Meta Wearables Developer Center](https://wearables.developer.meta.com/) account.
+- An [Apple Developer Program](https://developer.apple.com/programs/enroll/) membership. I tried the free Personal Team first. Xcode couldn't sign the app with the Wi-Fi permissions it needs, so I enrolled in the paid program.
+- An [OpenAI API key](https://platform.openai.com/api-keys) with access to `gpt-live-1.2`. API usage is billed separately from ChatGPT.
+
+There are two things to pair and two different settings called Developer Mode.
+
+## 1. Pair the glasses with your iPhone
+
+If the glasses already show up as connected in Meta AI, you're done with this step.
+
+Otherwise, turn on Bluetooth, switch the glasses on and put them back in the case. Wait for the light to flash blue. If it doesn't, [hold the button on the back of the case for five seconds](https://www.ray-ban.com/usa/v/how-to-set-up-ray-ban-meta-glasses). Open Meta AI, tap **Glasses → Add** and follow the prompts.
+
+## 2. Turn on Developer Mode in Meta AI
+
+In the Wearables Developer Center, I created a mobile integration called Glasses Live. The important part is connecting your developer account to the account you use on your phone.
+
+1. Under **Team → Verification**, complete individual verification.
+2. Under **Team → Members**, click **Connect** next to your name and sign in with the Meta account you used to pair the glasses.
+3. On your iPhone, open **Meta AI → Settings → App Info**. Tap **App version** five times. A **Developer Mode** switch appears. Turn it on and confirm.
+
+If you end up staring at a required Universal Link field in Meta's dashboard, you can leave that form alone. Glasses Live already uses `glasseslive://` to get back to the app in Developer Mode.
+
+## 3. Pair your iPhone with Xcode
+
+Sign in with your Apple developer account in Xcode's settings and plug your unlocked iPhone into your Mac. Select the phone in Xcode and tap **Trust** on the phone when prompted.
+
+Now open the iPhone's own **Settings → Privacy & Security → Developer Mode**. Turn it on, restart and confirm when the phone comes back up. [Apple hides this setting](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) until you've started pairing.
+
+## 4. Build Glasses Live
+
+On your Mac, run the following in Terminal. The first line assumes you use Homebrew.
+
+```bash
+brew install xcodegen
+git clone https://github.com/ytolba/glasses-live.git
+cd glasses-live
+./scripts/setup.sh
+open GlassesLive.xcodeproj
+```
+
+The setup script asks for the ten-character Team ID from your [Apple developer account](https://developer.apple.com/account/) and a unique bundle ID like `com.yourname.glasseslive`. You can change both later in `Config/Local.xcconfig`.
+
+In Xcode, select the **GlassesLive** target and check **Signing & Capabilities**. Make sure automatic signing is on and your paid team is selected. Choose your iPhone as the run destination and hit **⌘R**.
+
+## 5. Check the camera, then the audio
+
+<div className="grid items-center gap-5 sm:grid-cols-[35%_1fr] sm:gap-7">
+  <figure className="mx-auto max-w-52">
+    <a href="/glasses-live/home.png" target="_blank" rel="noopener noreferrer">
+      <img src="/glasses-live/home.png" width="506" height="1100" loading="lazy" className="w-full rounded-3xl" alt="Glasses Live asking for an OpenAI key. The glasses camera is selected at top left, with Open Settings in the middle and Go live at the bottom." />
+    </a>
+    <figcaption className="mt-2 text-center text-xs text-zinc-600 dark:text-zinc-400">
+      Screenshot and icon by [Yaseen Tolba](https://github.com/ytolba/glasses-live/tree/73b7d93e84314f2c45615a4481ee19d91883d244/docs/images).
+    </figcaption>
+  </figure>
+  <div>
+
+1. Tap **Open Settings** and paste your OpenAI API key. I'd turn off **Clips → Record every session** unless you want a video of every conversation saved on your phone. Tap **Done**.
+2. Put on the glasses. Select the glasses icon at the top left, tap **Set up glasses** and approve the app in Meta AI.
+3. Tap **Start camera**. Allow camera access, Bluetooth and Local Network when prompted. Put the phone down and turn your head. The preview should follow you.
+4. Tap **Go live**, allow microphone access and ask something you can check, like “What color is the spool of thread in front of me?”
+
+  </div>
+</div>
+
+I got a live picture and a connection, but no answer. **Transcript** was empty even though the mic was on. If that happens, check microphone permission and try a quick recording in Voice Memos with the glasses disconnected. The project also suggests enabling **Settings → Clips → Use WebRTC's own audio** and relaunching. That alone didn't fix it for me.
+
+For the sewing lesson, here's what I'd put in **Settings → Instructions** before going live again.
+
+> I've never used a sewing machine. Help me thread this one and make my first few stitches. Give me one step at a time. Wait for me to show you what I did. If you can't see where the thread went, ask me to move closer.
+
+## Two ways to skip Xcode
+
+To switch between Meta AI and Muse, open the Meta AI app and go to **Glasses → Device settings → AI assistant**.
+
+- With **Meta AI** selected, put on the glasses and say “Hey Meta, start live AI.” It can follow along as you work.
+- With **[Muse](https://apps.apple.com/us/app/muse-from-meta/id6760173601)** selected, I can ask Vesper to take a picture and answer a question like “Did I thread this right?”
+
+But a photo of a tangled bobbin is a lot less cool than hearing “Wait, go back one step” while I'm still holding the thread.

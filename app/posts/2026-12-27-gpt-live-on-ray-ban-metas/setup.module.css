@@ -1,0 +1,62 @@
+.diagram {
+  container-type: inline-size;
+  border-radius: 14px;
+  padding: 1.25rem 0 1rem;
+  color: #faf9ff;
+  background:
+    radial-gradient(ellipse at 50% 48%, #54378466, transparent 55%),
+    radial-gradient(#ffffff0d 0.7px, transparent 1px) 0 0 / 12px 12px,
+    #131124;
+  text-align: center;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.install, .download, .legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(12px, 3cqw, 14px);
+}
+
+.download {
+  position: relative;
+  margin: 6px 0;
+}
+
+.download span {
+  position: absolute;
+  left: calc(50% + 12px);
+  color: #c9c4db;
+  font-size: 12px;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.6rem;
+  font-size: clamp(12px, 3.6cqw, 16px);
+  font-weight: 600;
+}
+
+.labels small {
+  display: block;
+  margin-top: 2px;
+  color: #c9c4db;
+  font-size: clamp(12px, 3cqw, 14px);
+  font-weight: 400;
+}
+
+.legend {
+  flex-wrap: wrap;
+  gap: 4px 5cqw;
+  border-top: 1px solid #ffffff24;
+  margin: 1.1rem 5% 0;
+  padding-top: 0.9rem;
+  color: #c5b3ff;
+}
+
+.legend span:last-child {
+  color: #ffb885;
+}
