@@ -13,7 +13,9 @@ I wanted to learn how to use my sewing machine. Specifically, I wanted someone t
 
 I have a pair of Ray-Ban Metas I bought at Target two years ago. I can ask Vesper, my agent in the Muse app, to take a picture and tell me if I've threaded the machine correctly.
 
-The problem is I have to know when to ask. A photo can show me the thread is loose. Did I miss the hook or did the thread slip off when I pulled it tight?
+The problem is I have to know when to ask.
+
+I can also [switch from Muse to Meta AI](https://www.meta.com/help/ai-glasses/1391796469223757/) and start a [Live AI](https://www.meta.com/help/ai-glasses/894093646030348/) session. The conversation keeps going, but in my experience it's still like looking at a series of pictures. A picture can show me the thread is loose. Did I miss the hook or did the thread slip off when I pulled it tight?
 
 <figure className="my-6">
   <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-white">
@@ -25,15 +27,17 @@ The problem is I have to know when to ask. A photo can show me the thread is loo
   </figcaption>
 </figure>
 
-Meta has a feature called [Live AI](https://www.meta.com/help/ai-glasses/894093646030348/) that keeps the camera on as you talk. The catch is that [you have to switch from Muse to Meta AI](https://www.meta.com/help/ai-glasses/1391796469223757/) to use it. I wanted to see what it would be like to give GPT-Live that same view and tell it how to coach me.
+The other option is to turn on video in [ChatGPT Voice](https://help.openai.com/en/articles/8400625-voice-mode-faq). That works really well. The catch is it uses my iPhone's camera. I can hold the phone, which leaves me one hand to thread a sewing machine. Or I can put it on a tripod and give ChatGPT a great view of the back of my head every time I lean in.
+
+I wanted the best of both worlds. The camera on my glasses goes wherever I look, and OpenAI's [GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2) is amazing. I wanted it to be the brains behind the glasses.
+
+I just needed access to two streams from the glasses — video from the camera and audio from the mics.
+
+It turns out [Glasses Live](https://github.com/ytolba/glasses-live), an open source iPhone app, does exactly that. It sends both streams to OpenAI through the API and plays the reply through the speakers in the glasses. My phone can stay in my pocket.
 
 The sewing machine was just my excuse. I could use the same help with plumbing, lying under the sink trying to remember which way the washer went in. Or woodworking, when I want a second set of eyes on a table base before I glue it up.
 
 Or, you know, just to recreate the movie *Her*.
-
-I could prop my phone up next to the sewing machine and start a video chat. But the second I leaned in to get a better look, the camera would have a great view of the back of my head.
-
-So I tried [Glasses Live](https://github.com/ytolba/glasses-live), an open source iPhone app that streams video and audio from the glasses to OpenAI's [GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1.2). When I lean in, the camera comes with me.
 
 **My setup overheats and the session stops after about ten minutes.** That's roughly enough time for me to figure out which of the little hooks we're talking about.
 
@@ -110,15 +114,17 @@ In Xcode, select the **GlassesLive** target and check **Signing & Capabilities**
 
 I got a live picture and a connection, but no answer. **Transcript** was empty even though the mic was on. If that happens, check microphone permission and try a quick recording in Voice Memos with the glasses disconnected. The project also suggests enabling **Settings → Clips → Use WebRTC's own audio** and relaunching. That alone didn't fix it for me.
 
-For the sewing lesson, here's what I'd put in **Settings → Instructions** before going live again.
+Even with a video stream, [GPT-Live samples frames](https://developers.openai.com/api/docs/guides/voice-webrtc) and can miss a quick movement. That's why I'd ask it to check my work one step at a time. Here's what I'd put in **Settings → Instructions** before going live again.
 
 > I've never used a sewing machine. Help me thread this one and make my first few stitches. Give me one step at a time. Wait for me to show you what I did. If you can't see where the thread went, ask me to move closer.
 
-## Two ways to skip Xcode
+## Three ways to skip Xcode
 
-To switch between Meta AI and Muse, open the Meta AI app and go to **Glasses → Device settings → AI assistant**.
+If you've got a tripod handy and your plan includes video, open ChatGPT on your iPhone and start a voice conversation. Tap the camera button or choose **+ → Live video**. Aim the phone at the sewing machine and try the same prompt.
 
-- With **Meta AI** selected, put on the glasses and say “Hey Meta, start live AI.” It can follow along as you work.
+For the two hands-free options on the glasses, open the Meta AI app and go to **Glasses → Device settings → AI assistant**.
+
+- With **Meta AI** selected, put on the glasses and say “Hey Meta, start live AI.” You can ask follow-up questions without saying “Hey Meta” each time.
 - With **[Muse](https://apps.apple.com/us/app/muse-from-meta/id6760173601)** selected, I can ask Vesper to take a picture and answer a question like “Did I thread this right?”
 
 But a photo of a tangled bobbin is a lot less cool than hearing “Wait, go back one step” while I'm still holding the thread.
