@@ -12,7 +12,7 @@ export const projects: Project[] = [
     title: "Sift",
     description: "Search my X bookmarks and explore the research behind them",
     category: "Tools",
-    href: "https://bookmarks.jlast.io",
+    href: "https://sift.jlast.io",
   },
   {
     title: "Woodshop",
