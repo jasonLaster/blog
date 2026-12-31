@@ -9,6 +9,12 @@ export type Project = {
 // Newest first. Starred projects show in their own group at the top.
 export const projects: Project[] = [
   {
+    title: "Sift",
+    description: "Search my X bookmarks and read the research behind each post (private)",
+    category: "Tools",
+    href: "https://bookmarks.jlast.io",
+  },
+  {
     title: "Woodshop",
     description: "Furniture I’ve made, work in progress and ideas",
     category: "Woodworking",
