@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta charset="utf-8" />
+    <title>Window office · Desk finishes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 14px/1.3 var(--font-sans, system-ui);
+        color: var(--foreground, #282828);
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+      }
+      figure {
+        margin: 0;
+        aspect-ratio: 4/3;
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius, 12px);
+        isolation: isolate;
+      }
+      figure img {
+        cursor: zoom-in;
+      }
+      figure.detail img {
+        cursor: zoom-out;
+        transform-origin: 0 0;
+        transform: translate(50%, 50%) scale(2.14) translate(-41%, -59%);
+      }
+      figure.detail[data-view="1"] img {
+        transform: translate(50%, 50%) scale(2.06) translate(-36%, -64%);
+      }
+      #detail {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        min-height: 36px;
+        padding: 0 12px;
+        gap: 7px;
+        background: rgba(20, 20, 20, 0.8);
+        font-size: 13px;
+        color: white;
+        border: 1px solid #fff4;
+        border-radius: 20px;
+        box-shadow: 0 1px 5px #0002;
+      }
+      #detail:focus-visible {
+        outline: 2px solid white;
+      }
+      #detail:hover {
+        background: #131313;
+      }
+      #detail[aria-pressed="true"] .plus {
+        display: none;
+      }
+      @media (max-width: 540px) {
+        #detail {
+          bottom: 8px;
+          right: 8px;
+          min-height: 32px;
+          font-size: 12px;
+        }
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius, 12px);
+      }
+      [hidden] {
+        display: none;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 10px 16px;
+        margin-top: 12px;
+      }
+      [role="group"] {
+        display: flex;
+        min-width: 0;
+        border-radius: 12px;
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        color: inherit;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        padding: 0 4px;
+        min-width: 0;
+        flex: 1;
+        min-height: 38px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ring, currentColor);
+        outline-offset: 2px;
+      }
+      button:hover {
+        background: color-mix(in srgb, currentColor 5%, transparent);
+      }
+      .Finish {
+        grid-column: 1/-1;
+        gap: 8px;
+      }
+      .Finish button {
+        border: 1px solid var(--border, #d2d2d2);
+        min-height: 50px;
+      }
+      i {
+        width: 36px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 6px;
+        background: var(--ink);
+        box-shadow:
+          inset 0 0 0 1px #0001,
+          0 0 0 1px #ffffff26;
+      }
+      [aria-pressed="true"] i:after {
+        content: "";
+        width: 9px;
+        height: 5px;
+        border: solid white;
+        border-width: 0 0 2px 2px;
+        transform: translateY(-1px) rotate(-45deg);
+      }
+      .Finish [aria-pressed="true"] {
+        border-color: currentColor;
+        box-shadow: inset 0 0 0 1px currentColor;
+        font-weight: 650;
+      }
+      .Camera,
+      .Lighting {
+        padding: 3px;
+        background: var(--secondary, #e5e5e5);
+        gap: 2px;
+      }
+      .Camera [aria-pressed="true"],
+      .Lighting [aria-pressed="true"] {
+        background: var(--card, #fff);
+        box-shadow:
+          0 1px 4px #0002,
+          inset 0 0 0 1px color-mix(in srgb, currentColor 26%, transparent);
+        font-weight: 600;
+      }
+      @media (max-width: 540px) {
+        nav {
+          gap: 8px 6px;
+          margin-top: 9px;
+        }
+        .Finish {
+          gap: 5px;
+        }
+        .Finish button {
+          flex-direction: column;
+          gap: 4px;
+          padding: 8px 0;
+          font-size: 13px;
+        }
+        button {
+          font-size: 12px;
+          padding: 0;
+          min-height: 38px;
+        }
+      }
+      @media (max-width: 345px) {
+        nav {
+          grid-template-columns: 1fr;
+        }
+        .Finish button {
+          font-size: 12px;
+        }
+      }
+
+      body {
+        background: #f8f7f4;
+        padding: clamp(10px, 2vw, 26px);
+      }
+      main {
+        max-width: min(1200px, calc((100svh - 255px) * 4 / 3));
+        min-width: min(100%, 540px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 8px 0;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        color: #656565;
+        margin-top: 12px;
+        font-size: 12px;
+      }
+      figure {
+        background: #dedbd4;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/">← Window office</a
+        ><a id="save" download>Save full image ↓</a>
+      </header>
+
+      <figure aria-live="polite">
+        <img
+          alt="Maple desktop · Window view · Overcast"
+          data-key="0-0-0"
+          data-file="Maple-Window-Overcast.jpg"
+          src="/office/finishes/0-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Maple desktop · Window view · Sunny"
+          data-key="0-0-1"
+          data-file="Maple-Window-Sunny.jpg"
+          data-src="/office/finishes/0-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Maple desktop · Window view · Evening"
+          data-key="0-0-2"
+          data-file="Maple-Window-Evening.jpg"
+          data-src="/office/finishes/0-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Maple desktop · Gallery view · Overcast"
+          data-key="0-1-0"
+          data-file="Maple-Gallery-Overcast.jpg"
+          data-src="/office/finishes/1-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Maple desktop · Gallery view · Sunny"
+          data-key="0-1-1"
+          data-file="Maple-Gallery-Sunny.jpg"
+          data-src="/office/finishes/1-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Maple desktop · Gallery view · Evening"
+          data-key="0-1-2"
+          data-file="Maple-Gallery-Evening.jpg"
+          data-src="/office/finishes/1-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Window view · Overcast"
+          data-key="1-0-0"
+          data-file="Olive-Window-Overcast.jpg"
+          data-src="/office/finishes/olive-0-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Window view · Sunny"
+          data-key="1-0-1"
+          data-file="Olive-Window-Sunny.jpg"
+          data-src="/office/finishes/olive-0-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Window view · Evening"
+          data-key="1-0-2"
+          data-file="Olive-Window-Evening.jpg"
+          data-src="/office/finishes/olive-0-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Gallery view · Overcast"
+          data-key="1-1-0"
+          data-file="Olive-Gallery-Overcast.jpg"
+          data-src="/office/finishes/olive-1-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Gallery view · Sunny"
+          data-key="1-1-1"
+          data-file="Olive-Gallery-Sunny.jpg"
+          data-src="/office/finishes/olive-1-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Olive desktop · Gallery view · Evening"
+          data-key="1-1-2"
+          data-file="Olive-Gallery-Evening.jpg"
+          data-src="/office/finishes/olive-1-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Window view · Overcast"
+          data-key="2-0-0"
+          data-file="Midnight-Window-Overcast.jpg"
+          data-src="/office/finishes/midnight-0-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Window view · Sunny"
+          data-key="2-0-1"
+          data-file="Midnight-Window-Sunny.jpg"
+          data-src="/office/finishes/midnight-0-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Window view · Evening"
+          data-key="2-0-2"
+          data-file="Midnight-Window-Evening.jpg"
+          data-src="/office/finishes/midnight-0-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Gallery view · Overcast"
+          data-key="2-1-0"
+          data-file="Midnight-Gallery-Overcast.jpg"
+          data-src="/office/finishes/midnight-1-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Gallery view · Sunny"
+          data-key="2-1-1"
+          data-file="Midnight-Gallery-Sunny.jpg"
+          data-src="/office/finishes/midnight-1-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Midnight desktop · Gallery view · Evening"
+          data-key="2-1-2"
+          data-file="Midnight-Gallery-Evening.jpg"
+          data-src="/office/finishes/midnight-1-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Window view · Overcast"
+          data-key="3-0-0"
+          data-file="Marine-Window-Overcast.jpg"
+          data-src="/office/finishes/marine-0-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Window view · Sunny"
+          data-key="3-0-1"
+          data-file="Marine-Window-Sunny.jpg"
+          data-src="/office/finishes/marine-0-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Window view · Evening"
+          data-key="3-0-2"
+          data-file="Marine-Window-Evening.jpg"
+          data-src="/office/finishes/marine-0-evening.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Gallery view · Overcast"
+          data-key="3-1-0"
+          data-file="Marine-Gallery-Overcast.jpg"
+          data-src="/office/finishes/marine-1-overcast.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Gallery view · Sunny"
+          data-key="3-1-1"
+          data-file="Marine-Gallery-Sunny.jpg"
+          data-src="/office/finishes/marine-1-sunny.jpg"
+        />
+        <img
+          hidden
+          alt="Marine desktop · Gallery view · Evening"
+          data-key="3-1-2"
+          data-file="Marine-Gallery-Evening.jpg"
+          data-src="/office/finishes/marine-1-evening.jpg"
+        /><button id="detail" aria-pressed="false" type="button">
+          <svg
+            width="16"
+            height="16"
+            aria-hidden="true"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <circle cx="8" cy="8" r="6.3" />
+            <path d="m13 13 5 5M5 8h6" />
+            <path class="plus" d="M8 5v6" /></svg
+          ><span>Desk detail</span>
+        </button>
+      </figure>
+      <nav aria-label="Desk preview">
+        <div class="Finish" role="group" aria-label="Finish">
+          <button type="button" aria-pressed="true">
+            <i aria-hidden="true" style="--ink: #91402e"></i>Maple</button
+          ><button type="button" aria-pressed="false">
+            <i aria-hidden="true" style="--ink: #686d45"></i>Olive</button
+          ><button type="button" aria-pressed="false">
+            <i aria-hidden="true" style="--ink: #132743"></i>Midnight</button
+          ><button type="button" aria-pressed="false">
+            <i aria-hidden="true" style="--ink: #144073"></i>Marine
+          </button>
+        </div>
+        <div class="Lighting" role="group" aria-label="Lighting">
+          <button type="button" aria-pressed="true">Overcast</button
+          ><button type="button" aria-pressed="false">Sunny</button
+          ><button type="button" aria-pressed="false">Evening</button>
+        </div>
+        <div class="Camera" role="group" aria-label="Camera">
+          <button type="button" aria-pressed="true">Window</button
+          ><button type="button" aria-pressed="false">Gallery</button>
+        </div>
+      </nav>
+
+      <footer>
+        These renders simulate matte finishes under different lighting. Check
+        physical samples by the window before choosing a color.
+      </footer>
+    </main>
+    <script>
+      const save = document.getElementById("save");
+      const figure = document.querySelector("figure"),
+        detail = document.getElementById("detail");
+      function toggleDetail() {
+        const zoomed = figure.classList.toggle("detail");
+        detail.setAttribute("aria-pressed", String(zoomed));
+        detail.querySelector("span").textContent = zoomed
+          ? "Full room"
+          : "Desk detail";
+      }
+      detail.onclick = toggleDetail;
+      figure.addEventListener("click", (e) => {
+        if (e.target.tagName === "IMG") toggleDetail();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && figure.classList.contains("detail"))
+          toggleDetail();
+      });
+      const groups = ["Finish", "Camera", "Lighting"].map((name) =>
+        document.querySelector("." + name),
+      );
+      const selection = [0, 0, 0];
+      let current = document.querySelector("img");
+      function select(g, i) {
+        selection[g] = i;
+        figure.dataset.view = selection[1];
+        Array.from(groups[g].children).forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(i === j)),
+        );
+        const next = document.querySelector(
+          'img[data-key="' + selection.join("-") + '"]',
+        );
+        if (!next.hasAttribute("src")) next.src = next.dataset.src;
+        if (current !== next) {
+          current.hidden = true;
+          next.hidden = false;
+          current = next;
+        }
+        if (save) {
+          save.href = next.src;
+          save.download = next.dataset.file;
+        }
+      }
+      groups.forEach((group, g) => {
+        const buttons = Array.from(group.children);
+        buttons.forEach((button, i) => {
+          button.onclick = () => select(g, i);
+          button.onkeydown = (e) => {
+            if (
+              e.altKey ||
+              e.ctrlKey ||
+              e.metaKey ||
+              !["ArrowLeft", "ArrowRight"].includes(e.key)
+            )
+              return;
+            e.preventDefault();
+            const j =
+              (i + (e.key === "ArrowLeft" ? -1 : 1) + buttons.length) %
+              buttons.length;
+            buttons[j].focus();
+            select(g, j);
+          };
+        });
+      });
+      select(0, 0);
+    </script>
+  </body>
+</html>

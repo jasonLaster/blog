@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Window office • 360° walkthrough</title>
+    <meta
+      name="description"
+      content="Explore a window-lined home office in a 360° tour, rotate the 3D model and compare four desk finishes in different light."
+    />
+    <link rel="preload" as="image" href="/office/panoramas/window-Maple.jpg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 14px/1.4 var(--font-sans, system-ui);
+        color: var(--foreground, #282825);
+      }
+      main {
+        max-width: 1250px;
+        margin: auto;
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        color: inherit;
+        min-width: 0;
+        border: none;
+        background: none;
+        border-radius: 9px;
+        min-height: 40px;
+        padding: 0 12px;
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid #5086ab;
+        outline-offset: -3px;
+      }
+      button:hover {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+      }
+      header,
+      nav,
+      .tools,
+      .foot,
+      .palette {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      header,
+      .foot {
+        justify-content: space-between;
+      }
+      header {
+        margin-bottom: 10px;
+      }
+      nav,
+      .places {
+        display: flex;
+        padding: 3px;
+        border-radius: 12px;
+        background: var(--secondary, #ebeae6);
+        gap: 3px;
+      }
+      nav button,
+      .places button {
+        flex: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      button[aria-pressed="true"] {
+        background: var(--card, #fff);
+        font-weight: 650;
+        box-shadow:
+          0 1px 5px #0002,
+          inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+      }
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      figure {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin: 0;
+        aspect-ratio: 1.52;
+        border-radius: var(--radius, 12px);
+        background: #dedbd4;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .tools {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        color: white;
+        background: #181919cc;
+        border-radius: 12px;
+        gap: 0;
+        box-shadow: 0 1px 4px #0002;
+        padding: 2px;
+      }
+      .tools button {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        padding: 0;
+        min-height: 36px;
+      }
+      .tools button:hover {
+        background: #fff2;
+      }
+      #status {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        padding: 6px 11px;
+        border-radius: 20px;
+        color: white;
+        background: #191917c9;
+        font-size: 12px;
+        pointer-events: none;
+        font-weight: 550;
+      }
+      .foot {
+        margin: 9px 0 0;
+        gap: 10px;
+        min-height: 42px;
+      }
+      .foot span {
+        font-size: 12px;
+        color: var(--muted-foreground, #64625e);
+      }
+      .places {
+        flex: 1;
+      }
+      .places button {
+        padding: 0 8px;
+        min-height: 36px;
+      }
+      .palette {
+        gap: 4px;
+        flex: 1;
+      }
+      .palette button {
+        padding: 0 5px;
+        flex: 1;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+      }
+      .palette i {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        border-radius: 5px;
+        border: 1px solid #8885;
+      }
+      #fitNote {
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      main:fullscreen,
+      main.expanded {
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        padding: 12px;
+        background: var(--background, #f8f7f4);
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        margin: 0;
+      }
+      main:fullscreen figure,
+      main.expanded figure {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+      }
+      @media (max-width: 751px) {
+        header button {
+          padding: 0 6px;
+          font-size: 13px;
+        }
+        .palette button {
+          font-size: 12px;
+          padding: 0 3px;
+        }
+      }
+      @media (max-width: 685px) {
+        header {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+          margin-bottom: 8px;
+        }
+        button {
+          font-size: 13px;
+          padding: 0 5px;
+        }
+        figure {
+          aspect-ratio: 0.96;
+        }
+        .foot {
+          flex-wrap: wrap;
+          gap: 5px;
+        }
+        .places,
+        .palette {
+          flex-basis: 100%;
+        }
+        .tools {
+          right: 8px;
+          bottom: 8px;
+        }
+        .places button {
+          min-height: 35px;
+          padding: 0 2px;
+        }
+        .foot span {
+          display: block;
+          margin-top: 3px;
+        }
+        nav svg {
+          width: 16px;
+        }
+        #status {
+          left: 9px;
+          top: 9px;
+        }
+      }
+      @media (max-width: 365px) {
+        nav svg {
+          display: none;
+        }
+        .palette button {
+          font-size: 11px;
+        }
+        .palette i {
+          width: 13px;
+          height: 15px;
+        }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        main:fullscreen,
+        main.expanded {
+          padding: 5px;
+        }
+        header {
+          margin-bottom: 4px;
+          flex-direction: row;
+        }
+        .foot {
+          margin-top: 4px;
+          min-height: 28px;
+        }
+        .foot span {
+          display: none;
+        }
+        .places button,
+        nav button {
+          min-height: 30px;
+        }
+      }
+      body {
+        background: #f8f7f4;
+        padding: clamp(10px, 2vw, 26px);
+      }
+      main {
+        max-width: min(1330px, calc((100svh - 202px) * 1.52));
+        min-width: min(650px, 100%);
+      }
+      .title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        gap: 10px;
+      }
+      h1 {
+        font-size: clamp(18px, 2vw, 23px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .title a {
+        color: inherit;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 6px 0;
+      }
+      .title a:hover {
+        text-decoration: underline;
+      }
+      main.expanded .title,
+      main:fullscreen .title {
+        display: none;
+      }
+      @media (max-width: 420px) {
+        .title a {
+          font-size: 12px;
+        }
+        .title {
+          margin-bottom: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="title">
+        <h1>Window office</h1>
+        <a href="/finishes"
+          >Desk finishes
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+        ></a>
+      </div>
+      <header>
+        <nav aria-label="View mode">
+          <button aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 7C-1 9-1 16 11 16h3m3-9c8 2 8 8 1 9m-7-3 3 3-3 3" />
+              <circle cx="12" cy="7" r="2" /></svg
+            >360° tour
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M2.5 6.8 12 2l9.5 4.8v10.4L12 22l-9.5-4.8zM12 22V11.6l9.5-4.8M12 11.6 2.5 6.8"
+              /></svg
+            >3D model
+          </button>
+          <button aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 7h20v10H2zM6 7v5m4-5v3m4-3v5m4-5v3" /></svg
+            >Walls
+          </button>
+        </nav>
+        <div class="places views" role="group" aria-label="Standpoint">
+          <button aria-pressed="true">Stairs</button><button>Entry</button
+          ><button>Desk</button><button>Corner</button>
+        </div>
+        <div id="walls" class="places" hidden role="group" aria-label="Wall">
+          <button>Bookcase</button><button>Doors</button><button>Shelves</button
+          ><button>Plan</button>
+        </div>
+        <div
+          class="palette"
+          hidden
+          role="group"
+          aria-label="Model desktop finish"
+        ></div>
+      </header>
+      <figure>
+        <canvas
+          aria-label="Interactive office. Drag to look around. Use arrows to turn and plus or minus to zoom."
+          tabindex="0"
+        ></canvas>
+        <div id="status">Loading room…</div>
+        <div class="tools">
+          <button title="Zoom out" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button title="Zoom in" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <button title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6" />
+            </svg>
+          </button>
+          <button title="Fullscreen" aria-label="Fullscreen">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+            </svg>
+          </button>
+        </div>
+      </figure>
+      <div class="foot">
+        <span id="hint">Drag to look around · Scroll or pinch to zoom</span
+        ><span id="extra">Maple · Overcast</span>
+        <div id="fitNote" hidden></div>
+      </div>
+    </main>
+
+    <script>
+      const $ = (s) => document.querySelector(s),
+        main = $("main"),
+        canvas = $("canvas"),
+        ctx = canvas.getContext("2d", { alpha: false }),
+        statusTag = $("#status"),
+        hint = $("#hint"),
+        extra = $("#extra");
+      const buttons = (sel) => [...document.querySelectorAll(sel + " button")];
+      const modes = buttons("nav"),
+        places = buttons(".views"),
+        tools = buttons(".tools");
+      const clamp = (x, a, b) => Math.max(a, Math.min(b, x)),
+        tau = 2 * Math.PI;
+      const shots = [
+        ["window", 0.845, -0.113, 88],
+        ["entry", -0.62, -0.18, 93],
+        ["desk", 2.324, -0.157, 85],
+        ["corner", -2.38, -0.17, 95],
+      ];
+      const colors = {
+        Maple: "91402e",
+        Olive: "686d45",
+        Midnight: "132743",
+        Marine: "144073",
+      };
+      let wall = 3,
+        mode = 0,
+        place = 0,
+        finish = 0,
+        yaw,
+        pitch,
+        zoom,
+        offsetX = 0,
+        offsetY = 0,
+        scenePixels,
+        mesh,
+        activeShot = -1,
+        loading = 0,
+        raf = 0,
+        stop = 0;
+      let label = ["Stair door", "Entry", "From the desk", "Corner"];
+      function pressed(list, i) {
+        list.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      }
+      function reset() {
+        yaw =
+          mode === 0
+            ? shots[place][1]
+            : mode === 1
+              ? 0.55
+              : wall === 3
+                ? 0
+                : (wall * Math.PI) / 2;
+        pitch =
+          mode === 0
+            ? shots[place][2]
+            : mode === 1
+              ? -0.83
+              : wall === 3
+                ? -Math.PI / 2
+                : 0;
+        zoom = 1;
+        offsetX = offsetY = 0;
+        draw();
+      }
+      function change(m, i = place) {
+        mode = m;
+        place = i;
+        pressed(modes, m);
+        pressed(places, place);
+        $(".views").hidden = m !== 0;
+        $("#walls").hidden = m !== 2;
+        pressed(buttons("#walls"), wall);
+        $("#fitNote").textContent = [
+          "The Long Road · Arthur Wesley Dow · The Metropolitan Museum of Art",
+          "The left door sits at an estimated 45° to the whiteboard.",
+          "Full-height case between the windows. Width and ceiling height are estimates.",
+          "The downstairs door sits between the low bookcase and the whiteboard. The 45° angle is estimated.",
+        ][wall];
+        $(".palette").hidden = m !== 1;
+        $("#fitNote").hidden = m !== 2;
+        hint.hidden = extra.hidden = m === 2;
+        hint.textContent =
+          m === 1
+            ? "Drag to orbit · Shift-drag or use two fingers to pan"
+            : "Drag to look around · Scroll or pinch to zoom";
+        extra.textContent =
+          m === 1
+            ? "Estimated room dimensions"
+            : place === 0
+              ? "Stair door · Estimated 45°"
+              : place === 2
+                ? "Window-side door · Photo angle"
+                : "Maple · Overcast";
+        canvas.style.cursor = m === 2 ? "move" : "grab";
+        statusTag.hidden = m === 2;
+        statusTag.textContent =
+          m === 1 ? "Cutaway · Drag to orbit" : label[place] + "  /  360°";
+        if (m === 0 && activeShot !== place)
+          loadPhoto(place).catch(() => showError(m, i));
+        if (m !== 0 && !mesh) loadModel().catch(() => showError(m, i));
+        reset();
+      }
+      Object.entries(colors).forEach(([name, hex], k) => {
+        const b = document.createElement("button");
+        b.innerHTML = '<i style="background:#' + hex + '"></i>' + name;
+        b.onclick = () => {
+          finish = k;
+          pressed(buttons(".palette"), finish);
+          draw();
+        };
+        $(".palette").appendChild(b);
+      });
+      pressed(buttons(".palette"), 0);
+      buttons("#walls").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            wall = i;
+            change(2);
+          }),
+      );
+      modes.forEach((b, i) => (b.onclick = () => change(i)));
+      places.forEach((b, i) => (b.onclick = () => change(0, i)));
+      function showError(m, i) {
+        if (mode !== m || place !== i) return;
+        statusTag.hidden = false;
+        statusTag.textContent =
+          "Couldn’t load this view. Select it again to retry.";
+      }
+      async function loadPhoto(i) {
+        const id = ++loading,
+          im = new Image();
+        im.src = "/office/panoramas/" + shots[i][0] + "-Maple.jpg";
+        statusTag.textContent = "Loading " + label[i].toLowerCase() + "…";
+        await im.decode();
+        if (id !== loading || mode !== 0 || place !== i) return;
+        const tmp = document.createElement("canvas");
+        tmp.width = im.naturalWidth;
+        tmp.height = im.naturalHeight;
+        const g = tmp.getContext("2d", { willReadFrequently: true });
+        g.drawImage(im, 0, 0);
+        scenePixels = g.getImageData(0, 0, tmp.width, tmp.height);
+        tmp.width = tmp.height = 1;
+        activeShot = i;
+        statusTag.textContent = label[i] + "  /  360°";
+        draw();
+      }
+      async function loadModel() {
+        const response = await fetch("/office/geometry.bin");
+        if (!response.ok) throw Error("Room geometry unavailable");
+        const stream = response.body.pipeThrough(
+          new DecompressionStream("gzip"),
+        );
+        const buf = await new Response(stream).arrayBuffer();
+        mesh = { v: new Int16Array(buf), b: new Uint8Array(buf) };
+        draw();
+      }
+      function draw(moving = false) {
+        if (moving) {
+          clearTimeout(stop);
+          stop = setTimeout(() => draw(), 160);
+        }
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          let cw = canvas.clientWidth,
+            ch = canvas.clientHeight;
+          if (!cw || !ch) return;
+          const d = Math.min(
+            Math.max(mode ? 2 : 1.3, devicePixelRatio || 1),
+            moving ? 0.86 : 2,
+            (moving ? 640 : 1580) / Math.max(cw, ch),
+          );
+          const w = Math.round(cw * d),
+            h = Math.round(ch * d);
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+          if (!mode && activeShot === place) panorama(w, h, moving);
+          if (mode && mesh) model(w, h, moving);
+        });
+      }
+      function panorama(w, h, moving) {
+        const src = scenePixels.data,
+          sw = scenePixels.width,
+          sh = scenePixels.height;
+        const im = ctx.createImageData(w, h),
+          p = im.data;
+        const focal =
+          (Math.max(w, h * 0.99) * 0.5 * zoom) /
+          Math.tan((shots[place][3] * Math.PI) / 360);
+        const cp = Math.cos(pitch),
+          sp = Math.sin(pitch),
+          base = (0.5 + yaw / tau) * sw;
+        const du = sw / tau,
+          dv = sh / Math.PI;
+        for (let y = 0, j = 0; y < h; y++) {
+          const dy = (h * 0.5 - y - 0.5) / focal,
+            a = cp - dy * sp,
+            z = sp + dy * cp;
+          for (let x = 0; x < w; x++, j += 4) {
+            const dx = (x + 0.5 - w * 0.5) / focal;
+            let u = base + du * Math.atan2(dx, a) - 0.5;
+            u -= sw * Math.floor(u / sw);
+            const v = clamp(
+              sh * 0.5 - dv * Math.atan2(z, Math.sqrt(dx * dx + a * a)) - 0.5,
+              0,
+              sh - 1.001,
+            );
+            const x0 = u | 0,
+              y0 = v | 0,
+              k = 4 * (x0 + y0 * sw),
+              r = x0 === sw - 1 ? k - 4 * x0 : k + 4,
+              t = 4 * sw;
+            if (moving) {
+              p[j] = src[k];
+              p[j + 1] = src[k + 1];
+              p[j + 2] = src[k + 2];
+            } else {
+              const fx = u - x0,
+                fy = v - y0;
+              for (let c = 0; c < 3; c++)
+                p[j + c] =
+                  (1 - fy) * ((1 - fx) * src[k + c] + fx * src[r + c]) +
+                  fy * ((1 - fx) * src[k + t + c] + fx * src[r + t + c]);
+            }
+            p[j + 3] = 255;
+          }
+        }
+        ctx.putImageData(im, 0, 0);
+      }
+      function model(w, h, moving) {
+        const fit = mode === 2,
+          plan = fit && wall === 3;
+        const { v, b } = mesh;
+        const sx = Math.sin(yaw),
+          cy = Math.cos(yaw),
+          cp = Math.cos(pitch),
+          sp = Math.sin(pitch);
+        const hidden = [
+          false,
+          cy < -0.0001,
+          sx > 0.0001,
+          cy > 0.0001,
+          sx < -0.0001,
+          false,
+          false,
+          sx + cy < -0.0001,
+        ];
+        // Near walls drop away as the model turns. Furniture stays visible.
+        const k =
+          zoom *
+          (plan
+            ? Math.min(w / 5.65, h / 5.32)
+            : fit
+              ? Math.min(w / 4.55, h / 3.94)
+              : Math.min(w / 5.95, h / 5.91));
+        const X = w * (0.5 + offsetX) - (plan ? 0.47 * k : 0),
+          Y = h * ((plan ? 0.48 : fit ? 0.53 : 0.5) + offsetY);
+        const im = ctx.createImageData(w, h),
+          p = new Uint32Array(im.data.buffer);
+        p.fill(0xffe9eeef);
+        const buffer = new Float32Array(w * h);
+        buffer.fill(1e5);
+        const screen = new Float32Array(9);
+        const paint = parseInt(Object.values(colors)[finish], 16);
+        for (let i = 0; i < v.length; i += 11) {
+          const c = i * 2 + 18,
+            side = b[c + 3];
+          if (
+            !plan &&
+            (fit
+              ? !(wall === 0
+                  ? side === 1 || side === 6
+                  : wall === 1
+                    ? side === 4 || side === 7
+                    : side === 3)
+              : hidden[side])
+          )
+            continue;
+
+          for (let j = 0; j < 9; j += 3) {
+            const x = v[i + j] / 5000 - 1.7,
+              y = v[i + j + 1] / 5000 + 2,
+              z = v[i + j + 2] / 5000 - 1.35;
+            screen[j] = X + k * (x * cy - y * sx);
+            screen[j + 1] = Y - k * (z * cp - (x * sx + y * cy) * sp);
+            screen[j + 2] = (x * sx + y * cy) * cp + z * sp;
+          }
+          const ax = screen[0],
+            ay = screen[1],
+            az = screen[2],
+            bx = screen[3],
+            by = screen[4],
+            bz = screen[5],
+            cx = screen[6],
+            cyy = screen[7],
+            cz = screen[8];
+          const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx))),
+            x1 = Math.min(w - 1, Math.floor(Math.max(ax, bx, cx)));
+          const y0 = Math.max(0, Math.ceil(Math.min(ay, by, cyy))),
+            y1 = Math.min(h - 1, Math.floor(Math.max(ay, by, cyy)));
+          if (x0 > x1 || y0 > y1) continue;
+          const ex = bx - ax,
+            ey = by - ay,
+            fx = cx - ax,
+            fy = cyy - ay,
+            det = ex * fy - ey * fx;
+          if (Math.abs(det) < 0.001) continue;
+          let color = 0xff000000 | b[c] | (b[c + 1] << 8) | (b[c + 2] << 16);
+          if (side === 5)
+            color =
+              0xff000000 |
+              (paint >> 16) |
+              (paint & 0xff00) |
+              ((paint & 255) << 16);
+          const du = fy / det,
+            dv = -ey / det;
+          for (let row = y0; row <= y1; row++) {
+            let u = (x0 - ax) * du - ((row - ay) * fx) / det,
+              t = (x0 - ax) * dv + ((row - ay) * ex) / det;
+            for (
+              let col = x0, q = row * w + x0;
+              col <= x1;
+              col++, q++, u += du, t += dv
+            ) {
+              if (u < -0.00001 || t < -0.00001 || u + t > 1.00001) continue;
+              const z = az + (bz - az) * u + (cz - az) * t;
+              if (z < buffer[q]) {
+                p[q] = color;
+                buffer[q] = z;
+              }
+            }
+          }
+        }
+        ctx.putImageData(im, 0, 0);
+        if (fit) {
+          const d = w / canvas.clientWidth;
+          ctx.save();
+          ctx.translate(X - (wall === 1 ? 2 : 1.7) * k, Y);
+          ctx.strokeStyle = "#282c2b";
+          ctx.fillStyle = "#262927";
+          ctx.lineWidth = d * 1.2;
+          function line(a, y, b, t) {
+            ctx.beginPath();
+            ctx.moveTo(a * k, y * k);
+            ctx.lineTo(b * k, t * k);
+            ctx.stroke();
+          }
+          function label(x, y, text, size = 13) {
+            ctx.font = "600 " + Math.min(size * d, k * 0.14) + "px system-ui";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, x * k, y * k);
+          }
+          function dim(a, b, y, txt) {
+            line(a, y, b, y);
+            for (let x of [a, b]) line(x, y - 0.055, x, y + 0.055);
+            label((a + b) / 2, y - 0.115, txt);
+          }
+          if (plan) {
+            // Overlay the section lines on the top view of the exported mesh.
+            ctx.lineCap = "butt";
+            ctx.lineJoin = "miter";
+            ctx.strokeStyle = "#605b50";
+            ctx.lineWidth = 0.065 * k;
+            ctx.beginPath();
+            for (const [x, y] of [
+              [0, -2],
+              [2.6, -2],
+              [3.4, -1.2],
+              [3.4, 2],
+              [0, 2],
+              [0, -2.03],
+            ])
+              ctx.lineTo(x * k, y * k);
+            ctx.stroke();
+            ctx.lineWidth = 0.044 * k;
+            ctx.strokeStyle = "#c1d9dd";
+            line(0, -1.68, 0, 1.23);
+            line(0.65, 2, 1.85, 2);
+            ctx.lineWidth = 0.073 * k;
+            ctx.strokeStyle = "#fff";
+            line(3.4, 1.098, 3.4, 1.91);
+            ctx.lineWidth = 0.025 * k;
+            ctx.strokeStyle = "#524e44";
+            line(3.4, 1.098, 3.4, 1.91);
+            ctx.lineWidth = 0.095 * k;
+            ctx.strokeStyle = "#ac4d31";
+            line(2.713, -1.887, 3.287, -1.313);
+            ctx.lineWidth = 0.014 * k;
+            line(3, -1.6, 3.45, -2.05);
+            line(3.45, -2.05, 4.24, -2.05);
+            ctx.fillStyle = "#893b24";
+            label(4.24, -2.22, "Stair door", 15);
+            label(4.24, -1.87, "≈ 45°", 14);
+            ctx.strokeStyle = ctx.fillStyle = "#4b4842";
+            line(1.7, -1.91, 1.7, -2.22);
+            label(1.7, -2.36, "Low bookcase");
+            line(3.39, 0.26, 3.72, 0.26);
+            label(4.32, 0.26, "Whiteboard");
+            line(3.47, 1.5, 3.72, 1.5);
+            label(4.32, 1.5, "Window door");
+            label(1.25, 2.26, "Window");
+          } else if (wall === 0) {
+            dim(1.1666, 2.2334, -1.55, "42″ frame");
+            dim(1.0015, 2.3985, 1.55, "≈ 55″ bookcase");
+          } else if (wall === 1) {
+            dim(1.651, 2.8702, -1.55, "≈ 48″ board");
+            label(2.26, -0.05, "Whiteboard", 12);
+          } else {
+            dim(2.8515, 3.3665, -1.55, "≈ 20″ case");
+            dim(1.55, 2.75, 1.55, "Sash window");
+          }
+          ctx.restore();
+        }
+      }
+      const pts = new Map();
+      let prev;
+      function pointerInfo() {
+        let a = [...pts.values()],
+          x = a[0].clientX,
+          y = a[0].clientY,
+          dist = 1;
+        if (a.length > 1) {
+          dist = Math.max(1, Math.hypot(x - a[1].clientX, y - a[1].clientY));
+          x = (x + a[1].clientX) * 0.5;
+          y = (y + a[1].clientY) * 0.5;
+        }
+        return { x, y, dist };
+      }
+      function scale(k) {
+        zoom = clamp(zoom * k, mode ? 0.65 : 0.76, mode ? 4 : 2.75);
+      }
+      function rotate(dx, dy) {
+        const a = Math.max(canvas.clientWidth, canvas.clientHeight);
+        yaw -= (dx * (mode ? 4.3 : 2.08 / zoom)) / a;
+        pitch = clamp(
+          pitch + (dy * (mode ? 3 : 2.08 / zoom)) / a,
+          mode ? -Math.PI / 2 : -1.56,
+          mode ? -0.02 : 1.56,
+        );
+      }
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        pts.set(e.pointerId, e);
+        prev = pointerInfo();
+      };
+      canvas.onpointermove = (e) => {
+        if (!pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, e);
+        const cur = pointerInfo(),
+          dx = cur.x - prev.x,
+          dy = cur.y - prev.y;
+        if (pts.size > 1) scale(cur.dist / prev.dist);
+        if (
+          mode === 2 ||
+          (mode && (e.shiftKey || pts.size > 1 || e.buttons === 2))
+        ) {
+          offsetX = clamp(
+            offsetX + dx / canvas.clientWidth,
+            -zoom * 0.58,
+            zoom * 0.58,
+          );
+          offsetY = clamp(
+            offsetY + dy / canvas.clientHeight,
+            -zoom * 0.58,
+            zoom * 0.58,
+          );
+        } else rotate(dx, dy);
+        prev = cur;
+        draw(true);
+      };
+      canvas.onpointerup =
+        canvas.onpointercancel =
+        canvas.onlostpointercapture =
+          (e) => {
+            pts.delete(e.pointerId);
+            if (pts.size) prev = pointerInfo();
+            draw();
+          };
+      canvas.oncontextmenu = (e) => e.preventDefault();
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          scale(Math.exp(-clamp(e.deltaY, -150, 150) * 0.0025));
+          draw(true);
+        },
+        { passive: false },
+      );
+      canvas.onkeydown = (e) => {
+        const key = e.key;
+        if (
+          ![
+            "+",
+            "=",
+            "-",
+            "ArrowLeft",
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowDown",
+            "Home",
+          ].includes(key)
+        )
+          return;
+        e.preventDefault();
+        if (key === "Home") reset();
+        else if (key === "-" || key === "=" || key === "+")
+          scale(key === "-" ? 0.82 : 1.22);
+        else if (mode !== 2)
+          rotate(
+            { ArrowLeft: 40, ArrowRight: -40 }[key] || 0,
+            { ArrowUp: 36, ArrowDown: -36 }[key] || 0,
+          );
+        draw();
+      };
+      tools[0].onclick = () => {
+        scale(0.8);
+        draw();
+      };
+      tools[1].onclick = () => {
+        scale(1.25);
+        draw();
+      };
+      tools[2].onclick = reset;
+      function syncFull() {
+        const f =
+          !!document.fullscreenElement || main.classList.contains("expanded");
+        tools[3].title = f ? "Exit fullscreen" : "Fullscreen";
+        tools[3].setAttribute("aria-label", tools[3].title);
+        tools[3]
+          .querySelector("path")
+          .setAttribute(
+            "d",
+            f
+              ? "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"
+              : "M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5",
+          );
+        draw();
+      }
+      tools[3].onclick = async () => {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (main.classList.contains("expanded"))
+          main.classList.remove("expanded");
+        else
+          try {
+            await main.requestFullscreen();
+          } catch {
+            main.classList.add("expanded");
+          }
+        syncFull();
+      };
+      document.addEventListener("fullscreenchange", syncFull);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          main.classList.remove("expanded");
+          syncFull();
+        }
+      });
+      new ResizeObserver(() => draw()).observe(canvas);
+      change(0);
+    </script>
+  </body>
+</html>

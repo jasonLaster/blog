@@ -10,6 +10,16 @@ const nextConfig = {
     return {
       beforeFiles: [
         {
+          source: '/',
+          has: [{ type: 'host' as const, value: 'office.jlast.io' }],
+          destination: '/office/index.html',
+        },
+        {
+          source: '/finishes',
+          has: [{ type: 'host' as const, value: 'office.jlast.io' }],
+          destination: '/office/finishes.html',
+        },
+        {
           source: '/posts/2026-10-31-thailand-day-by-day',
           destination: '/thailand/index.html',
         },
