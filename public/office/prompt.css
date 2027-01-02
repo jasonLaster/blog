@@ -1,0 +1,60 @@
+#project-prompt {
+  position: relative;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #deddd7;
+  font-size: 14px;
+  line-height: 1.5;
+}
+main:fullscreen #project-prompt,
+main.expanded #project-prompt {
+  display: none;
+}
+#project-prompt summary {
+  width: fit-content;
+  max-width: calc(100% - 126px);
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+#project-prompt button {
+  position: absolute;
+  top: 13px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #d5d4cd;
+  font-size: 13px;
+  min-height: 38px;
+  width: 118px;
+  padding: 0;
+}
+#project-prompt button:hover {
+  border-color: #77766f;
+}
+#project-prompt p {
+  margin: 6px 0 12px;
+  color: #64625e;
+}
+#project-prompt blockquote {
+  margin: 0;
+  border-left: 2px solid #91402e;
+  padding-left: 16px;
+  max-width: 75ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#project-prompt a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
