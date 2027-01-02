@@ -44,11 +44,10 @@ export function QuickJump({ destinations }: { destinations: Destination[] }) {
         aria-label="Quick jump"
         aria-keyshortcuts="Meta+O Control+O"
         title="Quick jump (⌘O / Ctrl+O)"
-        className="flex items-center gap-1.5 cursor-pointer hover:text-zinc-700 dark:hover:text-zinc-300"
+        className="flex items-center cursor-pointer hover:text-zinc-700 dark:hover:text-zinc-300"
         onClick={() => setOpen(true)}
       >
         <FiSearch size={16} />
-        <kbd className="hidden sm:inline text-xs font-sans">⌘O</kbd>
       </button>
       <dialog
         ref={dialog}

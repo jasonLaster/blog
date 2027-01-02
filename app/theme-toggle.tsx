@@ -47,27 +47,6 @@ export function ThemeToggle() {
 
   return (
     <>
-      {isHovering && (
-        <span
-          className={`
-            text-[9px]
-            text-gray-400
-            mr-[-5px]
-
-            /* mobile */
-            hidden
-
-            md:inline
-          `}
-        >
-          {preference === null
-            ? "System"
-            : preference === "dark"
-            ? "Dark"
-            : "Light"}
-        </span>
-      )}
-
       {/*
         the `theme-auto:` plugin is registered in `tailwind.config.js` and
         works similarly to the `dark:` prefix, which depends on the `theme-effect.ts` behavior

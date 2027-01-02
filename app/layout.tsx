@@ -71,15 +71,15 @@ async function Header() {
           <ThemeToggle />
           <Link
             className="hover:text-zinc-700 dark:hover:text-zinc-300"
-            href="/posts"
-          >
-            Posts
-          </Link>
-          <Link
-            className="hover:text-zinc-700 dark:hover:text-zinc-300"
             href="/projects"
           >
             Projects
+          </Link>
+          <Link
+            className="hover:text-zinc-700 dark:hover:text-zinc-300"
+            href="/posts"
+          >
+            Posts
           </Link>
           <Link
             className="hover:text-zinc-700 dark:hover:text-zinc-300"
