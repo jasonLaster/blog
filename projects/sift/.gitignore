@@ -1,0 +1,12 @@
+data/
+.env*
+node_modules/
+*.log
+
+.vercel/
+hosted/public/
+hosted/archive/
+reader/
+
+*.sqlite*
+*.db*

@@ -1,0 +1,6 @@
+projects/sift/data/
+projects/sift/hosted/public/
+projects/sift/reader/
+projects/sift/hosted/.vercel/
+projects/sift/node_modules/
+projects/sift/hosted/node_modules/

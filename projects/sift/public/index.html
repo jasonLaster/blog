@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sift · Bookmarks</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232563eb' d='M3 2h18v21l-9-5-9 5z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button
+          id="navButton"
+          aria-label="Collections"
+          aria-expanded="false"
+          class="icon"
+        >
+          <i data-lucide="menu"></i></button
+        ><a class="logo" href="/" aria-label="Sift home"
+          ><svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+            <path
+              fill="#2463f3"
+              d="M2 5Q2 1 6 1H24Q28 1 28 5V31Q28 34 25 32L15 25.8 5 32Q2 34 2 31Z"
+            />
+            <path
+              fill="white"
+              d="M15 4.5C16.4 11.6 17.8 12.7 24.5 14 17.8 15.3 16.4 16.4 15 23.5 13.6 16.4 12.2 15.3 5.5 14 12.2 12.7 13.6 11.6 15 4.5Z"
+            /></svg
+          >Sift</a
+        >
+        <label class="search"
+          ><i data-lucide="search"></i
+          ><input
+            id="query"
+            placeholder="Search bookmarks and research"
+            type="search"
+            aria-label="Search bookmarks and research"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+        <div class="menuwrap">
+          <button id="progress" aria-expanded="false"></button>
+          <div id="queue" class="menu" hidden></div>
+        </div>
+        <span id="access"></span>
+      </div>
+    </header>
+    <main>
+      <nav id="sidebar" aria-label="Collections"></nav>
+      <button id="shade" aria-label="Close collections"></button>
+      <section id="library">
+        <div class="toolbar">
+          <h1>Bookmarks</h1>
+          <span id="count"></span>
+          <div class="menuwrap push">
+            <button id="sort" aria-label="Sort bookmarks"></button>
+            <div class="menu" id="orders" hidden></div>
+          </div>
+          <div class="menuwrap">
+            <button
+              class="icon"
+              id="filter"
+              aria-label="Filter bookmarks"
+              title="Filter bookmarks"
+            >
+              <i data-lucide="sliders-horizontal"></i>
+            </button>
+            <div class="menu" id="filters" hidden></div>
+          </div>
+        </div>
+        <div id="feed" tabindex="0">
+          <p class="empty">Loading bookmarks…</p>
+        </div>
+      </section>
+      <section id="research">
+        <div class="toolbar" id="tools"></div>
+        <div id="reader" tabindex="0"></div>
+      </section>
+    </main>
+    <dialog id="lightbox">
+      <button id="close" class="icon" aria-label="Close preview">
+        <i data-lucide="x"></i></button
+      ><img alt="" />
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

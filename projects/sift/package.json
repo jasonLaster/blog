@@ -1,0 +1,27 @@
+{
+  "name": "sift",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "start": "node server.mjs",
+    "sync": "node scripts/sync.mjs",
+    "sync:check": "node scripts/sync.mjs --check",
+    "restore": "node scripts/restore.mjs",
+    "labels": "node scripts/labels.mjs",
+    "test:db": "node scripts/test-library.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "@libsql/client": "0.18.0",
+    "lucide": "^1.98.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
