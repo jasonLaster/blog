@@ -52,7 +52,8 @@ export function library() {
     assert(list.length > 0, "Empty " + kind + " import");
     list.forEach((post, i) => {
       assert(typeof post.id === "string" && /^\d+$/.test(post.id));
-      add(kind, post.id, i + 1, post);
+      // Anchor X order to the oldest end so prepending one post changes one row.
+      add(kind, post.id, i - list.length, post);
       if (kind === "bookmark" && existsSync("data/briefs/" + post.id + ".json"))
         add("brief", post.id, 0, json("briefs/" + post.id));
     });
@@ -114,7 +115,8 @@ export async function init(db) {
       "CREATE TABLE IF NOT EXISTS sift_state(singleton INTEGER PRIMARY KEY CHECK(singleton=1), revision TEXT NOT NULL, synced TEXT NOT NULL)",
       "CREATE TABLE IF NOT EXISTS sift_delta(run TEXT, kind TEXT, id TEXT, position INTEGER, body TEXT, digest TEXT, created INTEGER DEFAULT(unixepoch()), PRIMARY KEY(run,kind,id)) WITHOUT ROWID",
       "CREATE TABLE IF NOT EXISTS sift_guard(ok INTEGER NOT NULL CHECK(ok=1))",
-      `CREATE VIEW IF NOT EXISTS x_posts AS SELECT kind AS collection,id,position,json_extract(body,'$.handle') AS handle,json_extract(body,'$.text') AS text,json_extract(body,'$.quote.id') AS quote_id,body FROM sift_items WHERE kind IN ('bookmark','like','repost')`,
+      "DROP VIEW IF EXISTS x_posts",
+      `CREATE VIEW IF NOT EXISTS x_posts AS SELECT kind AS collection,id,row_number() OVER (PARTITION BY kind ORDER BY position) AS position,json_extract(body,'$.handle') AS handle,json_extract(body,'$.text') AS text,json_extract(body,'$.quote.id') AS quote_id,body FROM sift_items WHERE kind IN ('bookmark','like','repost')`,
       `CREATE VIEW IF NOT EXISTS research AS SELECT id,kind,json_extract(body,'$.title') AS title,json_extract(body,'$.topic') AS topic,body FROM sift_items WHERE kind IN ('brief','extra')`,
       `CREATE VIEW IF NOT EXISTS youtube_entries AS SELECT json_extract(body,'$.playlistId') AS playlist_id,position,json_extract(body,'$.id') AS video_id,json_extract(body,'$.title') AS title,json_extract(body,'$.channel') AS channel,json_extract(body,'$.status') AS status,body FROM sift_items WHERE kind='video'`,
       `CREATE VIEW IF NOT EXISTS tweet_labels AS SELECT s.id AS post_id,j.value AS label FROM sift_items s,json_each(s.body) j WHERE s.kind='labels'`,

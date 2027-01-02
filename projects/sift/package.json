@@ -9,7 +9,8 @@
     "sync:check": "node scripts/sync.mjs --check",
     "restore": "node scripts/restore.mjs",
     "labels": "node scripts/labels.mjs",
-    "test:db": "node scripts/test-library.mjs"
+    "test:db": "node scripts/test-library.mjs",
+    "test:refresh": "node scripts/test-refresh.mjs"
   },
   "keywords": [],
   "type": "commonjs",

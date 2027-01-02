@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 const require = createRequire(
   new URL("../hosted/package.json", import.meta.url),
 );
-export async function startPublishing(queue, readFeed) {
+export async function startPublishing(queue, readFeed, revisionOfFeed) {
   if (!existsSync("data/.blob.env")) return;
   const { get, put, list, del } = require("@vercel/blob");
   const token = parseEnv(
@@ -61,7 +61,8 @@ export async function startPublishing(queue, readFeed) {
         }
       }
       const state = queue.status(),
-        key = JSON.stringify(state);
+        stamp = revisionOfFeed(),
+        key = JSON.stringify([state, stamp]);
       if (key !== lastStatus || Date.now() - lastSync > 120000) {
         const snapshot = readFeed();
         for (const p of snapshot.posts)
@@ -82,7 +83,7 @@ export async function startPublishing(queue, readFeed) {
             ),
           );
         }
-        const revision = state.ready + ":" + state.extras;
+        const revision = state.ready + ":" + state.extras + ":" + stamp;
         if (version !== revision) {
           await Promise.all([
             put("feed.gz", encode(snapshot), {

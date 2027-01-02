@@ -1,10 +1,11 @@
 import { existsSync, readdirSync } from "node:fs";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
 const get = (key) => JSON.parse(readFileSync("data/" + key + ".json"));
+const archive = existsSync("data/activity.json") ? get("activity") : {};
 function prepare(key) {
   const { ids, rows } = key === "reposts" ? mergeReposts() : get(key);
   const seen = new Map();
-  for (const p of rows) {
+  for (const p of [...(archive[key] || []), ...rows]) {
     if (!/^\d+$/.test(p.id) || !p.handle || seen.has(p.id)) continue;
     seen.set(p.id, p);
   }

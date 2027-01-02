@@ -8,7 +8,7 @@ import { startQueue } from "./scripts/queue.mjs";
 process.umask(0o077);
 const port = Number(process.env.PORT || 4317);
 const posts = collection();
-const imported = statSync("data/bookmarks.json").mtime;
+let imported = statSync("data/bookmarks.json").mtime;
 const staticFiles = {
   "/": "public/index.html",
   "/app.js": "public/app.js",
@@ -22,7 +22,9 @@ const staticFiles = {
 const local = (url) => {
   if (!url) return null;
   const key = createHash("sha256").update(url).digest("hex").slice(0, 24);
-  return existsSync("data/media/" + key) ? "/media/" + key : null;
+  // Newly imported media can render before the next static app build.
+  if (existsSync("data/media/" + key)) return "/media/" + key;
+  return url.startsWith("https://pbs.twimg.com/") ? url : null;
 };
 function view(p) {
   const { avatar, media, quote, ...other } = p;
@@ -33,11 +35,42 @@ function view(p) {
     quote: quote && view(quote),
   };
 }
-const feed = posts.map(view);
-if (existsSync("data/labels.json")) {
-  const labels = JSON.parse(readFileSync("data/labels.json"));
-  for (const p of feed) if (labels[p.id]) p.labels = labels[p.id];
+let feed, stamp;
+function reload() {
+  if (existsSync("data/.pending.json")) return;
+  const updated = statSync("data/bookmarks.json").mtime;
+  const next = [
+    updated.getTime(),
+    existsSync("data/labels.json") ? statSync("data/labels.json").mtimeMs : 0,
+  ].join("/");
+  if (stamp === next) return;
+  if (stamp) {
+    // Retain the queue's array and in-flight post references.
+    const current = new Map(posts.map((p) => [p.id, p]));
+    const nextPosts = collection().map((p) => {
+      if (current.has(p.id)) return current.get(p.id);
+      const file = "data/briefs/" + p.id + ".json";
+      if (existsSync(file)) p.brief = JSON.parse(readFileSync(file));
+      return p;
+    });
+    posts.splice(0, posts.length, ...nextPosts);
+  }
+  imported = updated;
+  feed = posts.map(view);
+  if (existsSync("data/labels.json")) {
+    const labels = JSON.parse(readFileSync("data/labels.json"));
+    for (const p of feed) if (labels[p.id]) p.labels = labels[p.id];
+  }
+  stamp = next;
 }
+reload();
+setInterval(() => {
+  try {
+    reload();
+  } catch (e) {
+    console.error("Refresh failed", e.name);
+  }
+}, 3000);
 function mirrorLibrary() {
   // Keep uploads outside the HTTP event loop. Never overlap sync jobs.
   execFile(
@@ -102,6 +135,8 @@ createServer((req, res) => {
         : '{"likes":[],"reposts":[]}',
       "application/json",
     );
+  if (path === "/api/worker")
+    return json({ sift: true, root: process.cwd(), stamp });
   if (path === "/api/status") return json(queue.status());
   if (path === "/api/feed") return json(readFeed());
   const file = Object.hasOwn(staticFiles, path)
@@ -128,7 +163,7 @@ createServer((req, res) => {
   queue = startQueue(posts, {
     concurrency: Number(process.env.SIFT_WORKERS ?? 1),
   });
-  startPublishing(queue, readFeed).catch((e) =>
+  startPublishing(queue, readFeed, () => stamp).catch((e) =>
     console.error("Sync unavailable", e.message),
   );
   if (existsSync("data/.turso.env")) mirrorLibrary();

@@ -16,7 +16,7 @@ try {
       console.log(msg.text().slice(0, 200));
   });
   await page.goto("http://127.0.0.1:4317");
-  await page.waitForSelector(".finding", { timeout: 5000 });
+  await page.waitForSelector("article", { timeout: 5000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(450);
   await page.screenshot({ path: "data/desktop.png" });
@@ -35,8 +35,10 @@ try {
   );
   await page.locator(".preview").first().click();
   await page.keyboard.press("Escape");
-  await page.locator("article").nth(1).locator(".by").click();
-  assert.match(await page.locator("h2").innerText(), /Pixelogy/i);
+  const selected = data.posts.find((p, i) => i > 0 && p.brief?.title);
+  assert(selected);
+  await page.locator('article[data-id="' + selected.id + '"] .by').click();
+  assert.equal(await page.locator("h2").innerText(), selected.brief.title);
   await page.locator("#query").fill("rentosertib");
   assert.ok((await page.locator("article").count()) >= 1);
   await page.locator("#query").fill("noresultsxyz321");
@@ -58,7 +60,7 @@ try {
   await page.waitForSelector("article");
   await page.waitForTimeout(350);
   await page.screenshot({ path: "data/mobile.png" });
-  await page.locator("article .by").first().click();
+  await page.locator('article[data-id="' + selected.id + '"] .by').click();
   await page.waitForSelector(".finding");
   await page.screenshot({ path: "data/reading.png" });
   assert.ok(

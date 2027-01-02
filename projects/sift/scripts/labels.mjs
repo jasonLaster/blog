@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { collection } from "./collection.mjs";
 import { visible } from "./audience.mjs";
+import { pathToFileURL } from "node:url";
 const rules = [
   ["AI agents", /\b(agents?|agentic|multi-agent)\b/i],
   [
@@ -41,32 +42,56 @@ const rules = [
   ["Tutorial", /\b(tutorial|walkthrough|how to|step.by.step)\b/i],
   ["Thread", /🧵|\bthread below\b/i],
 ];
-const out = {};
-for (const p of collection().filter(visible)) {
-  const path = "data/briefs/" + p.id + ".json";
-  const b = existsSync(path) ? JSON.parse(readFileSync(path)) : null;
-  const text = [
-    p.text,
-    p.quote?.text,
-    p.article?.title,
-    p.card,
-    b?.title,
-    b?.topic,
-  ]
-    .filter(Boolean)
-    .join(" ");
-  const labels = [
-    b?.topic,
-    ...rules.filter(([, pattern]) => pattern.test(text)).map(([name]) => name),
-  ];
-  for (const m of p.media) if (m.type === "video") labels.push("Video");
-  out[p.id] = [...new Set(labels.filter(Boolean))];
+export function labelsFor(posts) {
+  const out = {};
+  for (const p of posts.filter(visible)) {
+    const path = "data/briefs/" + p.id + ".json";
+    const b = existsSync(path) ? JSON.parse(readFileSync(path)) : null;
+    const text = [
+      p.text,
+      p.quote?.text,
+      p.article?.title,
+      p.card,
+      b?.title,
+      b?.topic,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const labels = [
+      b?.topic,
+      ...rules
+        .filter(([, pattern]) => pattern.test(text))
+        .map(([name]) => name),
+    ];
+    for (const m of p.media) if (m.type === "video") labels.push("Video");
+    out[p.id] = [...new Set(labels.filter(Boolean))];
+  }
+  return out;
 }
-writeFileSync("data/labels.json.tmp", JSON.stringify(out, null, 2), {
-  mode: 0o600,
-});
-renameSync("data/labels.json.tmp", "data/labels.json");
-console.log(
-  "Labeled public bookmarks",
-  Object.values(out).filter((l) => l.length).length,
-);
+export function updateLabels() {
+  const labels = labelsFor(collection());
+  if (
+    existsSync("data/labels.json") &&
+    JSON.stringify(JSON.parse(readFileSync("data/labels.json"))) ===
+      JSON.stringify(labels)
+  )
+    return;
+  writeFileSync("data/labels.json.next", JSON.stringify(labels), {
+    mode: 0o600,
+  });
+  renameSync("data/labels.json.next", "data/labels.json");
+}
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const out = labelsFor(collection());
+  writeFileSync("data/labels.json.tmp", JSON.stringify(out, null, 2), {
+    mode: 0o600,
+  });
+  renameSync("data/labels.json.tmp", "data/labels.json");
+  console.log(
+    "Labeled public bookmarks",
+    Object.values(out).filter((l) => l.length).length,
+  );
+}

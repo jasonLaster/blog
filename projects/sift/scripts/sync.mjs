@@ -1,6 +1,8 @@
 import { connect, init, library, push, verify, revision } from "./library.mjs";
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { updateLabels } from "./labels.mjs";
+import { withWriter } from "./writer.mjs";
 const file = "data/.sift-revision";
 export async function syncLibrary({
   check = false,
@@ -12,7 +14,18 @@ export async function syncLibrary({
   if (auto && base === revision(rows)) return { unchanged: true };
   const db = connect();
   try {
-    if (!check && !base) await init(db);
+    if (
+      !check &&
+      (!base ||
+        !String(
+          (
+            await db.execute(
+              "SELECT sql FROM sqlite_master WHERE type='view' AND name='x_posts'",
+            )
+          ).rows[0]?.sql,
+        ).includes("row_number()"))
+    )
+      await init(db);
     const result = check ? {} : await push(db, rows, { base, allowRemovals });
     if (check || result.written || result.removed || base !== result.revision)
       result.verified = await verify(db, rows);
@@ -32,10 +45,13 @@ if (
 ) {
   try {
     console.log(
-      await syncLibrary({
-        auto: process.argv.includes("--auto"),
-        check: process.argv.includes("--check"),
-        allowRemovals: process.argv.includes("--allow-removals"),
+      await withWriter(() => {
+        if (process.argv.includes("--auto")) updateLabels();
+        return syncLibrary({
+          auto: process.argv.includes("--auto"),
+          check: process.argv.includes("--check"),
+          allowRemovals: process.argv.includes("--allow-removals"),
+        });
       }),
     );
   } catch (error) {

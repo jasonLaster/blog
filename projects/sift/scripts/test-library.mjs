@@ -50,9 +50,26 @@ try {
     (await db.execute("SELECT count(*) n FROM youtube_entries")).rows[0].n,
     2,
   );
+  const newPost = { ...posts[0], id: "3" };
+  save("activity", { likes: [newPost, ...posts], reposts: posts.slice(0, 1) });
+  const added = await push(db, library(), { base: first.revision });
+  assert.equal(added.written, 1);
+  assert.deepEqual(
+    (
+      await db.execute(
+        "SELECT id FROM x_posts WHERE collection='like' ORDER BY position",
+      )
+    ).rows.map((r) => r.id),
+    ["3", posts[0].id, "2"],
+  );
+  assert.equal(
+    (await db.execute("SELECT position FROM x_posts WHERE id='3'")).rows[0]
+      .position,
+    1,
+  );
   entries[0].title = "changed";
   videos();
-  const second = await push(db, library(), { base: first.revision });
+  const second = await push(db, library(), { base: added.revision });
   assert.equal(second.written, 1);
   await assert.rejects(
     push(db, rows, { base: first.revision }),
