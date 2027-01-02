@@ -985,7 +985,7 @@
         }
       });
       new ResizeObserver(() => draw()).observe(canvas);
-      change(0);
+      change(location.hash === "#model" ? 1 : 0);
     </script>
   </body>
 </html>

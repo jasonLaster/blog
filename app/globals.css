@@ -107,31 +107,15 @@ pre {
   scrollbar-width: none;
 }
 
-p > code {
+:not(pre) > code {
   border-radius: 0.25rem;
-  padding: 0.15rem 0.3rem;
-  font-size: 0.875rem;
-  @apply bg-white;
-  @apply text-zinc-800;
+  padding: 0.12rem 0.32rem;
+  font-size: 0.85em;
+  @apply bg-zinc-200/60 text-zinc-800 border border-zinc-200/80;
 }
 
-.dark p > code {
-  @apply bg-zinc-800;
-  @apply text-zinc-100;
-}
-
-@media (prefers-color-scheme: light) {
-  p > code {
-    @apply bg-white;
-    @apply text-zinc-800;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  p > code {
-    @apply bg-zinc-800;
-    @apply text-zinc-100;
-  }
+.dark :not(pre) > code {
+  @apply bg-zinc-800 text-zinc-100 border-zinc-700/60;
 }
 
 /* Hide tweet actions/metadata in react-tweet embeds */

@@ -1,34 +1,42 @@
 import { postMetadata } from "../../utils/metadata";
+import StudioShowcase from "./StudioShowcase";
 
 export const metadata = postMetadata({
   title: "Rendering rooms with Blender, Sculta, and agents",
   description:
-    "How I combined image generation, programmatic Blender Cycles, Sculta/Mitsuba 3, WebAssembly viewers, and automated color grading across Rug Studio, Window Office, and Oak & Olive.",
+    "How I combined image generation, programmatic Blender Cycles, Sculta/Mitsuba 3, WebAssembly viewers, and automated color grading across Rug Studio, Window Office, Oak & Olive, and 3D Prints.",
   date: "2027-01-01",
   categories: ["3D", "AI"],
-  draft: true,
 });
 
-Over the last few months I built three interactive room-design studios for real projects around the house: [Dining Room Rug Studio](https://rug.jlast.io), [Window Office](https://office.jlast.io), and **Oak & Olive** (`olive.jlast.io`), alongside a parametric 3D-printing workspace at [prints.jlast.io](https://prints.jlast.io).
+Over the last few months I built four interactive 3D studios for real projects around the house: [Dining Room Rug Studio](https://rug.jlast.io) to compare rugs under our dining table, [Window Office](https://office.jlast.io) to test desktop finishes and room layout, **Oak & Olive** (`olive.jlast.io`) to plan an IKEA built-in wall and window bench, and [Parametric 3D Prints](https://prints.jlast.io) for shop jigs and hardware.
 
-Each started with the same problem. One-off AI image mockups are great for ten seconds of inspiration, then fall apart the moment you ask a practical question: *Does this rug still look navy at night? How much clearance is left behind the dining chairs? What does a brick-red desk look like from the doorway under overcast sky? Do the IKEA cabinet doors clear the corner filler?*
+One-off AI mockups are great for ten seconds of inspiration, then fall apart the moment you ask a practical question: *Does this rug still read navy at night? How much clearance is left behind the chairs? Do the cabinet doors clear the corner filler? What does a brick-red desk look like from the doorway?*
 
-To answer those questions reliably, I ended up with a repeatable pipeline that mixes fast image generation, programmatic path-tracing in Blender Cycles and Mitsuba 3, browser-native WASM/3D viewers, and automated multi-model + color-metric grading. For lack of a better home, I've also checked the sanitized source code for all three room studios into [`projects/`](https://github.com/jasonLaster/blog/tree/main/projects) in this blog repo as a public reference.
+Use the tabs below to walk through the rendered views from all four projects, or flip to **Interactive 3D** on any tab to load the live model on demand.
+
+<StudioShowcase />
+
+To make these fast to iterate on—and honest enough to buy materials from—I settled on a loop that combines image generation, programmatic path-tracing, browser-native 3D viewers, and automated grading. All of the sanitized source code for Rug Studio, Window Office, and Oak & Olive is in [`projects/`](https://github.com/jasonLaster/blog/tree/main/projects) in this repo as a public reference.
 
 <Mermaid
-  chart={`flowchart LR
-    A["Image Gen<br/>Fast palette exploration"] --> B["Swatches & Specs<br/>Median sRGB + measured dims"]
-    B --> C["Programmatic 3D<br/>Blender Cycles · Sculta + Mitsuba 3"]
-    C --> D["Automated Grading<br/>ΔE76 Lab · Multi-model · Playwright"]
-    D -->|Adjust materials / lighting| C
-    D --> E["Compact Web Viewers<br/>Baked lightmaps · 360° panos · WASM"]`}
+  chart={`flowchart TD
+    A["Image generation<br/>Explore finishes and palettes fast"]
+    B["Swatches & measured specs<br/>Anchor colors and room dimensions"]
+    C["Programmatic 3D<br/>Blender Cycles · Sculta + Mitsuba 3 · WASM"]
+    D["Automated grading<br/>CIE Lab ΔE76 · Multi-model · Playwright"]
+    E["Compact web viewers<br/>Baked lightmaps · 360° panos · Cutaways"]
+
+    A --> B --> C --> D
+    D -. "Refine materials & light" .-> C
+    D --> E`}
 />
 
-## 1. Image generation for fast exploration and swatch anchoring
+## 1. Start with image gen, then anchor to swatches
 
-I don't start in Blender. Modeling a bevel, a plywood edge, or a room shell takes real time, and most finish ideas are dead on arrival once you see them.
+I never start in Blender. Modeling a bevel or room shell takes real time, and most finish ideas are obviously wrong the second you see them.
 
-For [Window Office](https://office.jlast.io/finishes), I started by generating material study boards of a plywood-edge desktop in two families—autumn tones (Moss, Maple, Olive, Salmon, Sage, Apricot) and blues (Midnight, Marine, Petrol, Cobalt, Slate, Cornflower)—before writing a single line of scene geometry.
+For [Window Office](https://office.jlast.io/finishes), I generated two material study boards of a plywood-edge desktop—warm autumn tones and blues—before writing a single line of 3D geometry.
 
 <figure className="my-6">
   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -44,204 +52,74 @@ For [Window Office](https://office.jlast.io/finishes), I started by generating m
     />
   </div>
   <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Generated plywood-edge finish studies used to narrow down four candidate desktop colors before building the Blender scene.
+    Early generated finish boards used to narrow 12 ideas down to four candidates before modeling the room.
   </figcaption>
 </figure>
 
-The trick that keeps image generation from drifting into vibes-only territory is **swatch anchoring**. Once I picked four candidates (Maple, Olive, Midnight, Marine), `read-colors.py` sampled the median sRGB of a 160 × 160 pixel patch from each generated board and wrote `swatches.json`:
+The step that keeps image generation from staying vibes-only is **swatch anchoring**. Once I picked Maple (`#91402E`), Olive (`#686D45`), Midnight (`#132743`), and Marine (`#144073`), a small script sampled the median sRGB patch from each board into `swatches.json`. That one file drives the Blender materials, the UI buttons, and the automated color checks afterward.
 
-| Finish | Study board | Sample center | Anchor sRGB |
-| --- | --- | --- | --- |
-| Maple | `desk-autumn.png` | `768, 170` | `#91402E` |
-| Olive | `desk-autumn.png` | `246, 690` | `#686D45` |
-| Midnight | `desk-blues.png` | `246, 170` | `#132743` |
-| Marine | `desk-blues.png` | `768, 170` | `#144073` |
+## 2. Programmatic Blender Cycles, baked for the browser
 
-That single JSON file drives everything downstream: the linear-converted Principled BSDF ramps in Blender (`color-studio.py`), the UI swatch buttons on `office.jlast.io/finishes`, and the automated ΔE76 color-accuracy check after rendering.
+Once the palette and layout settle, the entire scene is built from Python (`blender -b --factory-startup --disable-autoexec -P ...`) instead of hand-clicking through menus.
 
-## 2. Programmatic Blender Cycles and the delivery pipeline
+In **Rug Studio**, modular room and furniture scripts assemble an editable `Dining-Room.blend` with **33 linked scenes** (11 rugs × Overcast, Sunny, and Evening) and 10 camera bookmarks. **Window Office** uses the same pattern for 24 finish/camera/light combinations plus four 360° panoramas.
 
-Once the palette and rough layout are settled, the entire 3D scene is built from code via headless Blender (`blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ...`).
+A few practical pipeline tricks made the biggest difference:
 
-In **Rug Studio** (`projects/rug-studio/engine/`), the room is split into focused Python modules: `room.py` assembles the shell, `dining.py` builds the table and chairs, `piano.py`, `buffet.py`, `lounge.py`, `millwork.py`, and `side_hall.py` add the remaining furniture and openings, `woven.py` and `fringe.py` generate rug pile and physical knotted fringe geometry, and `cycles_scene.py` sets up lighting and color correction. The build produces an editable `Dining-Room.blend` with **33 linked scenes** (11 rugs × 3 lighting presets: Overcast, Sunny, Evening) and **10 camera bookmarks** on the timeline. Every scene shares furniture and cameras; each rug is shared across its three lighting setups.
+- **Locked exposure and one shared tone curve.** Every finish in a lighting preset renders to 16-bit PNG at the exact same exposure (`-3 EV` to avoid highlight clipping), then passes through one hue-preserving tone curve (`color-grade.py`). Switching finishes changes only the desktop—never the walls or floor.
+- **A 16-line GPU queue and resumable batches.** Running two Metal Cycles jobs at once from parallel agent threads stalls both. A tiny FIFO lockfile queue (`gpu.sh`) serializes GPU work, while `render-room.py` hashes every scene input so interrupted batches resume cleanly and stale renders can't mix with fresh ones.
+- **Baking Cycles into compact browser viewers.** Path-traced stills are slow to orbit, so each studio bakes Cycles lighting down for the web. Rug Studio packs evaluated meshes into gzipped binaries paired with Cycles-baked UV lightmaps (leaving the browser to render live mirror and floor reflections). Window Office pairs 360° Cycles panoramas with a **255 KB non-WebGL cutaway** rasterized on a plain 2D canvas, and lazy-loads finish JPEGs one at a time.
+- **Local Cycles on demand.** When you orbit to a custom angle in Rug Studio, **Render on Mac** hands the camera basis vectors to a tiny loopback Python server (`server.py`) that validates every coordinate and kicks off a fresh 96-sample Cycles render locally.
 
-<figure className="my-6">
-  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-    <img
-      src="/blender-rendering/rug-gold-overcast.jpg"
-      alt="Blender Cycles render of the dining room with Lahjar Gold rug in overcast daylight."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/blender-rendering/rug-navy-overcast.jpg"
-      alt="Blender Cycles render of the dining room with Lahjar Navy rug in overcast daylight."
-      className="w-full rounded-lg my-0"
-    />
-  </div>
-  <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Two of the 165 Cycles gallery stills in <a href="https://rug.jlast.io">Rug Studio</a>: Lahjar Gold vs. Lahjar Navy from the same camera under locked Overcast lighting.
-  </figcaption>
-</figure>
+## 3. Beyond Blender: Sculta, Mitsuba 3, and WASM
 
-**Window Office** (`projects/window-office/`) follows the same pattern: `maple.py`, `color-studio.py`, and `room/build.py` construct `Window-Office.blend` with multi-camera rigs and the same three lighting presets (Overcast, Sunny, Evening), producing 24 finish × camera × light renders plus four 360° equirectangular panoramas.
+Blender Cycles is great for full-room global illumination, but it's the wrong tool when you want instant CAD booleans or scriptable studio passes.
 
-<figure className="my-6">
-  <div className="grid grid-cols-2 gap-3">
-    <img
-      src="/office/finishes/Maple-Window-Overcast.jpg"
-      alt="Window Office render with Maple desktop in Overcast light."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/office/finishes/Maple-Window-Evening.jpg"
-      alt="Window Office render with Maple desktop in Evening light."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/office/finishes/Olive-Window-Overcast.jpg"
-      alt="Window Office render with Olive desktop in Overcast light."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/office/finishes/Marine-Window-Overcast.jpg"
-      alt="Window Office render with Marine desktop in Overcast light."
-      className="w-full rounded-lg my-0"
-    />
-  </div>
-  <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Window Office Cycles renders from <a href="https://office.jlast.io/finishes">office.jlast.io/finishes</a>: Maple in Overcast and Evening light, plus Olive and Marine under the exact same exposure and tone curve.
-  </figcaption>
-</figure>
+- **Client-side WASM (`prints.jlast.io`).** For 3D-printed shop jigs, solid booleans run right in the browser with **Manifold** (`manifold-3d-v4` WASM), Three.js handles orbiting, and **Sculta** (`sculta-3d` WASM) runs in a Web Worker to export shaded and cross-section quad views. Because the browser worker and CLI audit call the exact same check, every STL is verified to `0.001 mm` parity against Three.js—with zero remote server.
+- **Sculta + Mitsuba 3 (`olive.jlast.io`).** For Oak & Olive, I built the IKEA cabinet wall as **61 Sculta solids**, merged them with measured room meshes, and path-traced studio views in **Mitsuba 3**. Mitsuba made it easy to render daylight, floor spill, and fill cards in **three separate linear-light passes** and sum them—so fill cards never cast unwanted shadows on other lights.
 
-A few pipeline decisions made the difference between a slow one-off render script and something I could actually iterate on all day:
-
-- **Locked exposure and a shared 16-bit tone curve.** In `color-studio.py`, every camera and finish inside a lighting preset shares one exposure, rendered to 16-bit PNG at `-3 EV` so highlights don't clip. Then `color-grade.py` applies a single hue-preserving shoulder and shadow curve (`* 8` linear gain, exponential rolloff above `0.61`) and writes a `4:4:4` JPEG with the system sRGB ICC profile embedded. Switching finishes changes *only* the desktop—walls, floor, and window light stay pinned.
-- **Shared GPU render queue.** When multiple agent threads are running on the same Mac, launching two Metal Cycles renders at once stalls both. `projects/rug-studio/grading/gpu.sh` is a 16-line FIFO lockfile queue using timestamped tickets and PID liveness checks so GPU jobs run strictly one at a time, first come first served.
-- **Input-hash caching and resumable batches.** `tools/render-room.py` hashes every file in `engine/`, `engine/rugs.json`, all textures, and the camera JSONs into `inputs.json`. If a batch is interrupted, re-running skips already-verified outputs (`min(size) > 1000` and non-black extrema). If any scene input changes mid-build, the script refuses to mix stale and fresh renders.
-- **Baking Cycles into compact browser assets.**
-  - In **Rug Studio**, `engine/atlas.py` exports evaluated geometry with packed UVs into raw binary buffers (8 `uint32` counts, 5 `float32` xyz/uv values per vertex, and `uint32` triangle indices, served gzipped). Cycles bakes one room lightmap per lighting preset, plus 33 dining-group lightmaps and 33 rug surface/shadow/transparency maps (`engine/rug_maps.py`). The browser renders live floor, mirror, and window reflections on top of Cycles-baked shadows, so orbiting feels smooth even on a phone.
-  - In **Window Office**, the 360° tour projects four `3584px` Cycles panoramas onto a plain `<canvas>` (nearest-neighbor while dragging, bilinear once you stop). The companion **3D model** tab doesn't even require WebGL: `public/office/index.html` fetches a 255 KB gzipped `geometry.bin`, decompresses it with the browser's built-in `DecompressionStream("gzip")`, and rasterizes a depth-buffered cutaway on a 2D canvas. On `/finishes`, only the active JPEG is loaded at startup—the other 23 load lazily on demand.
-- **On-demand local Cycles from the browser.** Rug Studio also ships a tiny loopback server (`server.py`) wrapped in a native Mac launcher (`mac/Launcher.swift`). When you orbit to an angle that isn't in the 165-image gallery, **Render on Mac** passes the camera basis vectors to `127.0.0.1`, validates every coordinate, orthogonality, and handedness check in `checked_job()`, and runs headless Blender Cycles at 96 samples with `--factory-startup --disable-autoexec`—no shell interpolation, no arbitrary paths.
-
-## 3. Not just Blender: Sculta, Mitsuba 3, and browser-native WASM
-
-Blender Cycles is great when you want full-room global illumination and an editable `.blend` file, but it's heavy when you want instant interactive feedback or CAD-grade solid modeling. Across my projects, three other engines fill the gaps:
-
-### Sculta WASM + Manifold + Three.js (`prints.jlast.io`)
-
-For parametric 3D-printed woodworking jigs and shop hardware in `3d-prints`, waiting on a server render makes no sense. Solid booleans run directly in the browser via **Manifold** (`manifold-3d-v4` WASM), Three.js handles the interactive orbit camera, and **Sculta** (`sculta-3d` WASM) runs inside a Web Worker (`src/sculta.worker.ts`) to generate deterministic previews and inspect exported STLs.
-
-<figure className="my-6">
-  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-    <img
-      src="/blender-rendering/sculta-shaded.png"
-      alt="Sculta four-view orthographic shaded render of a miter sled bracket."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/blender-rendering/sculta-section.png"
-      alt="Sculta four-view orthographic cross-section render of a miter sled bracket."
-      className="w-full rounded-lg my-0"
-    />
-  </div>
-  <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Shaded and cross-section quad views exported by Sculta WASM for the miter sled bracket in <a href="https://prints.jlast.io">prints.jlast.io</a>.
-  </figcaption>
-</figure>
-
-The best part of running Sculta in WASM is that the browser worker and the headless Node CLI (`scripts/audit-sculta.mjs`) call the exact same `inspectStl()` function. Every STL in the catalog is checked in millimeters under strict import rules, compared against Three.js `STLLoader` for exact triangle count and bounding-box parity within `0.001 mm`, and rendered to shaded + cross-section quad PNGs. If a mesh triggers a strict invariant violation, the audit flags it, falls back to diagnostic import only to render the broken geometry for inspection, and never silently repairs it.
-
-### Sculta + Mitsuba 3 (`olive.jlast.io`)
-
-For **Oak & Olive** (`projects/olive/`), I needed photorealistic renders of an IKEA SEKTION/VEDDINGE built-in cabinet wall and custom oak countertop—and I wanted the cabinet geometry to come directly from parametric solids rather than hand-tweaked meshes.
-
-`rendering/wall.mjs` builds the entire cabinet wall as **61 Sculta solids**, merges them with measured room context meshes cached from `office.glb` (`rendering/extract.py`), and hands the scene to **Mitsuba 3.10** (`rendering/render.py`, `rendering/lighting/render.py`).
-
-<figure className="my-6">
-  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-    <img
-      src="/blender-rendering/olive-cabinet-studio.webp"
-      alt="Mitsuba 3 and Sculta render of the Oak and Olive IKEA cabinet wall and window bench."
-      className="w-full rounded-lg my-0"
-    />
-    <img
-      src="/blender-rendering/olive-desk-context.webp"
-      alt="Mitsuba 3 and Sculta render of the Oak and Olive desk wall with brass sconces and olive paint."
-      className="w-full rounded-lg my-0"
-    />
-  </div>
-  <figcaption className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Sculta 61-solid cabinet geometry combined with measured room meshes and path-traced in Mitsuba 3 for Oak &amp; Olive.
-  </figcaption>
-</figure>
-
-Because Mitsuba is a Python-first differentiable/physically based renderer, it let us do one studio-lighting trick that's awkward in a monolithic render: **three linear-light composited passes** (`lighting/render.py`, `lighting/finish.py`). Upper-left daylight, floor spill, and chair fill cards are rendered in separate linear passes and summed so fill cards never cast shadows on other light groups, while the exterior forest is rendered in its own primary-visibility pass.
-
-### When to use which renderer
-
-| Stage / Need | Engine | Why |
+| Need | Engine | Why |
 | --- | --- | --- |
-| Fast palette & vibe exploration | Image generation | Minutes per iteration; narrows 12 ideas down to 4 concrete swatches |
-| Full-room lighting, reflections, editable `.blend` | Blender Cycles (Metal GPU) | Physically accurate bounces, 360° panos, baked UV lightmaps, local F12 editing |
-| Parametric built-ins + studio multi-pass lighting | Sculta + Mitsuba 3 | Clean solid geometry straight into scriptable linear-light passes |
-| Live interactive rooms on mobile / offline | Baked lightmaps, 2D panos, non-WebGL cutaway, Three.js GLB | Instant load, zero server, works offline and on low-end GPUs |
-| Parametric CAD & printability checks | Manifold WASM + Sculta WASM + Three.js | Sub-millimeter boolean parity, cross-sections, shared browser/CLI audit |
+| Fast palette ideas | Image generation | Minutes to narrow 12 finishes to 4 swatches |
+| Full rooms & `.blend` | Blender Cycles | Accurate bounces, 360° panos, baked lightmaps |
+| Studio built-in shots | Sculta + Mitsuba 3 | Clean parametric solids + linear multi-pass light |
+| Live mobile & offline | Cutaway / Lightmaps / Three.js | Instant load, works offline, zero server |
+| Parametric 3D prints | Manifold + Sculta WASM | Sub-millimeter checks right in the browser |
 
-## 4. Lessons from Oak & Olive: specs, provenance, and buildability
+## 4. Lessons from Oak & Olive: never build from the wrong picture
 
-Building `olive.jlast.io` taught me a lesson that changed how I structure every visual project: **once a site mixes early concepts, superseded revisions, and current renders, it is dangerously easy to build from the wrong picture.**
+Working on Oak & Olive changed how I structure every home project. Over several revisions, the design shifted from custom routed cabinetry with shelf LEDs to five shallow white IKEA SEKTION cabinets, an oak-plywood L counter, an open window bench, and four unlit LACK shelves. Once early concepts and current renders live on the same site, it's way too easy to accidentally cut wood or order hardware from an old picture.
 
-We went through several iterations on Oak & Olive—from custom full-height routed cabinetry with LED shelf chases down to five shallow white IKEA SEKTION/VEDDINGE base cabinets, an L-shaped oak-plywood counter built up with offcut perimeter strips, an open cushioned window bench, and four unlit LACK shelves. Four habits kept the project grounded:
+Four habits kept the design trustworthy:
 
-1. **Tag every dimension with its basis.** In `projects/olive/room-specification.md`, every wall and opening is labeled `Reported`, `Solved` (like the 144.337° angled entrance wall solved to close the room outline), or `Provisional`. The spec states up front: *direct user measurements and decisions control this design; renders are visualizations, not survey evidence.*
-2. **Enforce geometry invariants automatically.** The room model runs **108 automated geometry and preservation checks** (zero failures)—verifying wall-fit chains (`4½ + 78 + 17½ = 100″` on the back wall, `17½ + 54 + 3½ = 75″` on the right), 36″ counter height, aligned 17″ counter/bench depth, and shelf datums below the 78″ picture rail.
-3. **Gate builds on a strict image-audit ledger.** `projects/olive/scripts/audit-images.mjs` scans every HTML page and lightbox in `dist/`, hashes every image, and compares them against `image-audit.json` alongside the SHA-256 of `room_specification.md` and `model-provenance.json`. Every visual is tagged `current`, `historical`, or `reference`, and by provenance (`sculta-mitsuba`, `mitsuba`, `imagegen`, `technical-diagram`, `supplied-photo`). If the spec changes or any render changes by a byte, the build **fails** until the updated WebPs are visually inspected and re-stamped with `node build.mjs --review-images`.
-4. **Make the 3D viewer answer fabrication questions.** The interactive Three.js viewer (`projects/olive/viewer.js`) isn't just a turntable: it has live sliders to swing cabinet doors open, toggles for front walls, ceiling, and track fixtures, and 35 interactive 3D dimensions (`measurements.js`) tied to the exact model hash. Alongside it sit offcut-optimized plywood cutting diagrams (`ikea-plan/counter-offcut-layout.svg`), a grouped budget that regroups line items without double counting (`project-budget.json`), and an IKEA SKU shopping list (`ikea-plan/purchase-list.csv`).
+1. **Tag every dimension.** Every measurement in `room-specification.md` is marked *Reported*, *Solved*, or *Provisional*—with an explicit rule that renders are visualizations, not survey evidence.
+2. **Check geometry automatically.** The model runs **108 geometry checks** (zero failures) across wall-fit chains, counter height, bench depth, and shelf clearances.
+3. **Gate builds on an image-audit ledger.** `audit-images.mjs` hashes every referenced image alongside the room spec and tags each one `current`, `historical`, or `reference`. If the spec or any render changes by a byte, the build fails until the updated images are visually inspected and re-stamped.
+4. **Carry the model all the way to fabrication.** The same source drives the interactive Three.js viewer (with swinging doors and 35 3D dimensions), offcut-optimized plywood cutting diagrams, a grouped budget, and an IKEA shopping list.
 
-## 5. Multi-model grading and automated visual verification
+## 5. Measuring realism instead of eyeballing it
 
-The biggest unlock across all three studios was treating visual realism as something you can **measure and grade**, not just eyeball once.
+The biggest quality jump across all of these studios came from treating visual fidelity as something to **measure**, not just eyeball once.
 
-### Multi-model critique loops
+- **Multi-model grading loops.** On Rug Studio, separate models graded v3, v4, and v5 renders against the room photo and product images (`REPORT_V5.md`). That caught subtle regressions a quick glance misses—like navy yarn losing its blue optical mixing in v4, evening shadows crushing to black, a mirrored pattern seam in the overhead view, and a faint denoiser band on the foyer wall at `-3 EV`.
+- **Display P3 vs. sRGB drift.** iPhone room photos arrive in **Display P3**. Loading them into Blender or Pillow as plain sRGB silently shifts walls and wood floors. Explicitly tagging room photos as Display P3 in Blender, converting ICC profiles before sampling, and embedding the sRGB ICC profile in output JPEGs fixed the drift.
+- **CIE Lab (ΔE76) color parity.** On Window Office, sampling five unobstructed points on the desktop across both overcast cameras—and checking wall/floor control patches—dropped median ΔE76 dramatically while keeping room exposure locked across finishes:
 
-On Rug Studio, I ran separate models as independent graders comparing v3, v4, and v5 renders against the calibrated room photo and linear-resampled Wayfair product images (`projects/rug-studio/grading/REPORT_V5.md`, `analyze_v5.py`). Instead of vague feedback like "looks nice," the grading reports scored each rug, material, and lighting preset with hard numbers:
+| Finish | Initial ΔE76 | Calibrated ΔE76 |
+| --- | ---: | ---: |
+| Maple (`#91402E`) | `7.7` | `4.2` |
+| Olive (`#686D45`) | `12.0` | `2.7` |
+| Midnight (`#132743`) | `16.0` | `5.0` |
+| Marine (`#144073`) | `10.3` | `3.5` |
 
-- Catching that `navy` had lost its blue optical mixing in v4 (`b* < -10` dropped to `3.1%` in overcast) and verifying v5 restored it (`22.5%` overcast, `56.4%` sunny) while fixing `across/evening` black crush (`L* 3.4 → 9.5`) and foyer highlight clipping (`70.3% → 0.0%`).
-- Spotting subtle regressions a quick glance misses: a vertical reflection seam ~9 inches inside the edges of `gray__plan__overcast.jpg`, and a faint horizontal foyer-wall band (`y=165`, `ΔY=12.9`) caused by an adaptive-sampling/denoiser boundary at `-3 EV`.
+On Rug Studio, a similar bridge test asserts `ΔE76 < 5` between the real-time baked-lightmap WebGL viewer and the full Cycles stills across all 33 rug × light combinations.
 
-### Fixing Display P3 vs. sRGB color-profile drift
-
-One of the sneakiest bugs in room rendering is color-profile drift. iPhone photos arrive tagged **Display P3**. If you load them into Blender or Pillow as plain sRGB without converting, your reference walls, wood floors, and rugs shift immediately.
-
-In Window Office (`color-studio.py`), every room photograph explicitly gets `img.colorspace_settings.name = 'Display P3'` in Blender, while public-domain artwork (Arthur Wesley Dow's *The Long Road* from The Met) stays sRGB, and every output JPEG gets the macOS sRGB ICC profile embedded. In Rug Studio (`tools/color-check.py`), calibration photos are explicitly converted from their embedded ICC profile to sRGB via `ImageCms.profileToProfile` before a single pixel is measured.
-
-### CIE Lab (ΔE76) color and exposure parity checks
-
-In Window Office, `check-color.py` projects five unobstructed 3D points on the desktop into both Overcast camera views, takes the median RGB of a 20 × 20 pixel patch at each point, and computes the median **CIE Lab ΔE76** (D65) against `swatches.json`—plus three control patches on the walls and floor to prove exposure didn't drift across finishes.
-
-Here is the actual before-and-after from `color-check.log` after locking exposure, switching to Display P3 room inputs, and calibrating the shared tone curve:
-
-| Finish | Anchor sRGB | Initial renders (median ΔE76) | Calibrated studio (median ΔE76) | Control wall patch (all 4 finishes) |
-| --- | --- | ---: | ---: | --- |
-| Maple | `#91402E` | `7.7` | `4.2` | `#c2c5c4` / `#c2c4c3` |
-| Olive | `#686D45` | `12.0` | `2.7` | `#c1c5c4` / `#c1c5c5` |
-| Midnight | `#132743` | `16.0` | `5.0` | `#c0c4c5` / `#c0c4c5` |
-| Marine | `#144073` | `10.3` | `3.5` | `#c1c5c6` / `#c0c4c5` |
-
-In Rug Studio, `tools/color-check.py` runs an even stricter bridge test: it compares the real-time baked-lightmap WebGL viewer against the full Cycles stills across all **33 rug × light combinations** and asserts `max(ΔE76) < 5` on the main rug patch, while tracking separate `fit` and `holdout` room patches against the calibrated photo.
-
-### Cross-browser Playwright, mesh audits, and privacy gates
-
-Finally, every studio ships with automated browser and release checks:
-
-- **Window Office** (`verify-studio.cjs`, `test-site.cjs`) verifies that the offline single-file edition makes zero external requests, every embedded base64 JPEG matches disk byte-for-byte, the live site fetches only **1** panorama and **1** finish JPEG on initial load, all 24 finish × camera × light combinations decode at `1760 × 1320`, nothing overflows horizontally from `320px` to `1280px`, and the download button produces exact semantic filenames (`Marine-Gallery-Evening.jpg`).
-- **Rug Studio** (`BUILD.md`, `tools/interactions.cjs`, `tools/mesh-audit.py`) runs Playwright across **Chromium, WebKit, and Firefox**, checks 99 hallway camera positions against the actual triangles to catch wall clipping, and verifies all 397 release files against a SHA-256 manifest.
-- **Privacy by construction.** Original photographs of my home stay strictly in local calibration folders. Both `tools/check-static.py` / `tools/public-release.py` (Rug Studio) and the standalone builds for Window Office verify that no original room photographs leak into public deployments—and the same rule applies to the `projects/` reference code in this repo.
+- **Playwright, mesh, and privacy checks.** Automated Chromium, WebKit, and Firefox suites verify lazy loading, zero overflow down to `320px`, exact file downloads, and hallway camera triangles—and release scripts verify that private photos of my house never leak into public builds or this repo.
 
 ## Browse the source
 
-If you want to dig into the scripts, shaders, viewers, or verification harnesses, everything is now in this repository under `projects/`:
+Everything behind the three room studios is checked into [`projects/`](https://github.com/jasonLaster/blog/tree/main/projects):
 
-- [`projects/rug-studio`](https://github.com/jasonLaster/blog/tree/main/projects/rug-studio) — Blender Cycles modules, lightmap baker, GPU queue, local Mac Cycles server, multi-model grading reports ([live site](https://rug.jlast.io))
-- [`projects/window-office`](https://github.com/jasonLaster/blog/tree/main/projects/window-office) — swatch sampler, locked-exposure Cycles studio, 16-bit tone grader, CIE Lab ΔE76 check, 360° + non-WebGL cutaway viewer ([live site](https://office.jlast.io))
-- [`projects/olive`](https://github.com/jasonLaster/blog/tree/main/projects/olive) — Sculta 61-solid wall + Mitsuba 3 multi-pass renderer, Three.js GLB viewer with live doors & 35 measurements, image-audit ledger, IKEA build plan
+- [`projects/rug-studio`](https://github.com/jasonLaster/blog/tree/main/projects/rug-studio) — Cycles modules, lightmap baker, GPU queue, local Mac renderer, grading reports
+- [`projects/window-office`](https://github.com/jasonLaster/blog/tree/main/projects/window-office) — swatch sampler, locked-exposure studio, tone grader, ΔE76 check, cutaway viewer
+- [`projects/olive`](https://github.com/jasonLaster/blog/tree/main/projects/olive) — Sculta + Mitsuba 3 renderer, Three.js viewer, image-audit ledger, IKEA build plan
