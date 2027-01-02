@@ -1,0 +1,59 @@
+{
+  "checked": "2026-10-03",
+  "status": "design and budget; exact controller procurement and mixed-brand bench test pending",
+  "tape_sku": "171110",
+  "voltage": 24,
+  "watts_per_meter": 5.2,
+  "tolerance": 0.1,
+  "cuts_inches": [
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    30,
+    30,
+    58,
+    58
+  ],
+  "supplies": {
+    "back": 60,
+    "right": 24
+  },
+  "controllers": {
+    "model": "SR-MT1029-DIM",
+    "quantity": 2,
+    "pair_allowance_usd": [
+      80,
+      120
+    ]
+  },
+  "shelf_budget_usd": [
+    414.91,
+    484.91
+  ],
+  "room_budget_usd": [
+    978.79,
+    1188.79
+  ],
+  "rating_note": "Conservative design uses selected SKU 13W/2.5m rather than family data sheet 4.5W/m",
+  "budget_sections_usd": {
+    "desk_sconce_bulbs": [
+      25.98,
+      25.98
+    ],
+    "ceiling": [
+      309.95,
+      389.95
+    ],
+    "shelf_lighting": [
+      414.91,
+      484.91
+    ],
+    "shared_controls_and_materials": [
+      227.95,
+      287.95
+    ]
+  }
+}

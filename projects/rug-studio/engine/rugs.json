@@ -1,0 +1,319 @@
+{
+  "current": {
+    "name": "Current rug (5' x 8')",
+    "brand": "existing",
+    "color": "Greige",
+    "size_ft": [
+      5,
+      8
+    ],
+    "url": null,
+    "price": null,
+    "texture": "current",
+    "tile_m": 0.55
+  },
+  "charcoal": {
+    "name": "Elfriede Farmhouse Jute Blend Area Rug",
+    "brand": "Gracie Oaks",
+    "color": "Charcoal",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/gracie-oaks-elfriede-farmhouse-jute-blend-area-rug-w008350244.html?piid=888420683",
+    "price": "$443.40",
+    "texture": "charcoal",
+    "source": {
+      "closeup": "charcoal_4.jpg",
+      "crop": [
+        20,
+        20,
+        880,
+        860
+      ],
+      "full_rug_photo": "charcoal_0.jpg"
+    },
+    "tile_m": 0.27
+  },
+  "gray": {
+    "name": "Handwoven Jute-Blend Area Rug",
+    "brand": "Wade Logan",
+    "color": "Gray",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/wade-logan-handwoven-jute-blend-area-rug-w009483709.html?piid=2004832502",
+    "price": "$216.99",
+    "texture": "gray",
+    "source": {
+      "closeup": "gray_1.jpg",
+      "crop": [
+        20,
+        20,
+        960,
+        900
+      ],
+      "full_rug_photo": "gray_0.jpg"
+    },
+    "tile_m": 0.54
+  },
+  "tan": {
+    "name": "Helton Farmhouse Jute and Cotton Area Rug",
+    "brand": "Beachcrest Home",
+    "color": "Tan",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/beachcrest-home-helton-farmhouse-jute-and-cotton-area-rug-w005932266.html?piid=1741914808",
+    "price": "$289.99",
+    "texture": "tan",
+    "source": {
+      "closeup": "tan_4.jpg",
+      "crop": [
+        0,
+        0,
+        660,
+        1200
+      ],
+      "full_rug_photo": "tan_0.jpg"
+    },
+    "tile_m": 0.29
+  },
+  "navy": {
+    "name": "Elfriede Farmhouse Jute Blend Area Rug",
+    "brand": "Gracie Oaks",
+    "color": "Blue (navy)",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/gracie-oaks-elfriede-farmhouse-jute-blend-area-rug-w008346442.html?piid=860139872",
+    "price": "$216.99",
+    "texture": "navy",
+    "source": {
+      "closeup": "navy_1.jpg",
+      "crop": [
+        220,
+        20,
+        1180,
+        980
+      ],
+      "full_rug_photo": "navy_0.jpg"
+    },
+    "tile_m": 0.41
+  },
+  "aevry": {
+    "name": "Aevry Natural Hand-Woven Jute Rug",
+    "brand": "Bay Isle Home",
+    "color": "Tan",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/bay-isle-home-aevry-natural-hand-woven-jute-rug-w001308508.html?piid=1014603148",
+    "price": "$319.99",
+    "texture": "aevry",
+    "source": {
+      "closeup": "aevry_2.jpg",
+      "full_rug_photo": "aevry_1.jpg",
+      "crop": [
+        1016,
+        12,
+        1196,
+        192
+      ],
+      "full_crop": [
+        266,
+        73,
+        922,
+        1118
+      ],
+      "gallery": [
+        1,
+        2,
+        0
+      ]
+    },
+    "pile_in": 0.35,
+    "tile_m": 0.108
+  },
+  "molly": {
+    "name": "Molly Brick / Bark Area Rug",
+    "brand": "Amber Lewis × Loloi",
+    "color": "Brick / Bark",
+    "size_ft": [
+      6.583333333333333,
+      9.166666666666666
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/amber-lewis-x-loloi-molly-brick-bark-area-rug-abeh1234.html?piid=109413654",
+    "price": "$322.61",
+    "texture": "molly",
+    "source": {
+      "closeup": "molly_6.jpg",
+      "full_rug_photo": "molly_0.jpg",
+      "crop": [
+        46,
+        32,
+        781,
+        767
+      ],
+      "full_crop": [
+        153,
+        11,
+        1048,
+        1188
+      ],
+      "gallery": [
+        0,
+        3,
+        1
+      ]
+    },
+    "pile_in": 0.25,
+    "tile_m": 0.082,
+    "fringe_m": 0.016
+  },
+  "waville": {
+    "name": "Waville Hand-Woven Terra Area Rug",
+    "brand": "Highland Dunes",
+    "color": "Terra",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/highland-dunes-waville-hand-woven-terra-area-rug-w003680823.html?piid=1426308798",
+    "price": "$374.99",
+    "texture": "waville",
+    "source": {
+      "closeup": "waville_2.jpg",
+      "full_rug_photo": "waville_0.jpg",
+      "crop": [
+        227,
+        562,
+        815,
+        1150
+      ],
+      "full_crop": [
+        230,
+        44,
+        970,
+        1156
+      ],
+      "gallery": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pile_in": 0.4,
+    "tile_m": 0.275,
+    "fringe_m": 0.086
+  },
+  "lahjarred": {
+    "name": "Lahjar Speckled Wool-Blend Area Rug",
+    "brand": "Latitude Run",
+    "color": "Red",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/latitude-run-lahjar-speckled-wool-blend-area-rug-olay1033.html?piid=92279034",
+    "price": "$519.99",
+    "texture": "lahjarred",
+    "source": {
+      "closeup": "lahjarred_1.jpg",
+      "full_rug_photo": "lahjarred_0.jpg",
+      "crop": [
+        197,
+        38,
+        1157,
+        998
+      ],
+      "full_crop": [
+        208,
+        6,
+        992,
+        1193
+      ],
+      "gallery": [
+        0,
+        1,
+        4
+      ]
+    },
+    "pile_in": 0.39,
+    "tile_m": 0.59
+  },
+  "lahjarnavy": {
+    "name": "Lahjar Speckled Wool Blend Area Rug",
+    "brand": "Latitude Run",
+    "color": "Navy",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/latitude-run-lahjar-speckled-wool-blend-area-rug-olay1082.html?piid=98884907",
+    "price": "$559.99",
+    "texture": "lahjarnavy",
+    "source": {
+      "closeup": "lahjarnavy_1.jpg",
+      "full_rug_photo": "lahjarnavy_0.jpg",
+      "crop": [
+        174,
+        64,
+        1134,
+        1024
+      ],
+      "full_crop": [
+        208,
+        6,
+        992,
+        1193
+      ],
+      "gallery": [
+        0,
+        1,
+        3
+      ]
+    },
+    "pile_in": 0.39,
+    "tile_m": 0.59
+  },
+  "lahjargold": {
+    "name": "Lahjar Speckled Wool Blend Area Rug",
+    "brand": "Latitude Run",
+    "color": "Gold",
+    "size_ft": [
+      7.5,
+      9.5
+    ],
+    "url": "https://www.wayfair.com/rugs/pdp/latitude-run-lahjar-speckled-wool-blend-area-rug-olay1075.html?piid=98884880",
+    "price": "$559.99",
+    "texture": "lahjargold",
+    "source": {
+      "closeup": "lahjargold_5.jpg",
+      "full_rug_photo": "lahjargold_0.jpg",
+      "crop": [
+        178,
+        49,
+        1138,
+        1009
+      ],
+      "full_crop": [
+        208,
+        6,
+        992,
+        1193
+      ],
+      "gallery": [
+        0,
+        5,
+        3
+      ]
+    },
+    "pile_in": 0.39,
+    "tile_m": 0.59
+  }
+}

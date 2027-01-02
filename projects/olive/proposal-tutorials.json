@@ -1,0 +1,156 @@
+{
+  "checked_on": "2026-10-03",
+  "verification": "Video titles and links checked against publisher sources. Playback was not reviewed. Tutorials do not establish compatibility of the proposed complete system.",
+  "resources": {
+    "connect": {
+      "title": "Connect LED tape to extension leads",
+      "publisher": "Armacost Lighting",
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=2O-cPhSD678",
+      "thumbnail": "https://i.ytimg.com/vi/2O-cPhSD678/hqdefault.jpg",
+      "description": "See how wire-to-tape connectors attach extension leads to strip lighting. Useful before building the long cable runs through the posts.",
+      "note": "General technique. Match the connector to the actual COB tape width and pads; the connectors shown are not a confirmed selection for our tape.",
+      "source": "https://www.armacostlighting.com/pages/led-lighting-instructional-videos"
+    },
+    "driver": {
+      "title": "Choose an LED driver power supply",
+      "publisher": "Armacost Lighting",
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=sDReNubyqMA",
+      "thumbnail": "https://i.ytimg.com/vi/sDReNubyqMA/hqdefault.jpg",
+      "description": "Understand voltage, total strip load and power-supply sizing before splitting the shared supply into two dimming zones.",
+      "note": "General sizing guidance. Our proposal uses 24V tape and separate DC controllers; the exact load and controller allowances govern the final supply.",
+      "source": "https://www.armacostlighting.com/pages/led-lighting-instructional-videos"
+    },
+    "polarity": {
+      "title": "Troubleshoot LED strip polarity",
+      "publisher": "Armacost Lighting",
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=CvJsSmht3Pc",
+      "thumbnail": "https://i.ytimg.com/vi/CvJsSmht3Pc/hqdefault.jpg",
+      "description": "See what to check when a strip does not light. Test each labeled branch on the bench before concealing it in a post.",
+      "note": "General troubleshooting. This does not demonstrate the proposed Sunricher controller or IKEA pairing.",
+      "source": "https://www.armacostlighting.com/pages/led-lighting-instructional-videos"
+    },
+    "ikea": {
+      "title": "Get started with DIRIGERA and IKEA Home smart",
+      "publisher": "IKEA",
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=Jx_TEWzsr5U",
+      "thumbnail": "https://i.ytimg.com/vi/Jx_TEWzsr5U/hqdefault.jpg",
+      "description": "A quick introduction to the hub, app, room organization and shared scenes.",
+      "note": "Manufacturer overview from 2023; the app may look different today. It does not establish third-party controller compatibility. Use the current support guide below.",
+      "source": "https://www.ikea.com/us/en/customer-service/product-support/smart-home-dirigera-hub/"
+    },
+    "track": {
+      "title": "Install track lighting \u00b7 All About Lights",
+      "publisher": "This Old House",
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=AsqFITQ8ER0",
+      "thumbnail": "https://i.ytimg.com/vi/AsqFITQ8ER0/hqdefault.jpg",
+      "description": "Watch a lighting expert explain adjustable heads and demonstrate installing track. Useful for seeing how the desk and shelf beams can be aimed.",
+      "note": "General technique with different hardware. Our disc pendant mounts independently; do not infer that it connects to the track.",
+      "source": "https://www.thisoldhouse.com/electrical/how-to-install-track-lighting-2"
+    },
+    "fixture": {
+      "title": "Install a ceiling light fixture",
+      "publisher": "The Home Depot",
+      "type": "Guide",
+      "url": "https://www.homedepot.com/c/ah/how-to-install-a-light-fixture/9ba683603be9fa5395fab90eec2fb1f",
+      "description": "An illustrated overview of removing an existing fixture and mounting a replacement to a ceiling box.",
+      "note": "General installation sequence. Follow the selected fixture manual for wiring, mounting and supported weight.",
+      "source": "https://www.homedepot.com/c/ah/how-to-install-a-light-fixture/9ba683603be9fa5395fab90eec2fb1f"
+    },
+    "home-track": {
+      "title": "Track-lighting installation guide",
+      "publisher": "The Home Depot",
+      "type": "Guide",
+      "url": "https://www.homedepot.com/c/ah/how-to-install-track-lighting/9ba683603be9fa5395fab90814b79eb",
+      "description": "See the mounting sequence, track layout and head installation in a step-by-step guide.",
+      "note": "General track technique. Use one compatible track family and the exact SATCO component instructions for the L.",
+      "source": "https://www.homedepot.com/c/ah/how-to-install-track-lighting/9ba683603be9fa5395fab90814b79eb"
+    },
+    "nymane": {
+      "title": "NYM\u00c5NE pendant assembly instructions",
+      "publisher": "IKEA",
+      "type": "Product manual \u00b7 PDF",
+      "url": "https://www.ikea.com/us/en/assembly_instructions/nymane-led-pendant-lamp-wireless-dimmable-white-spectrum-white__AA-2271446-2-2.pdf",
+      "description": "The actual pendant mounting and assembly diagrams to review for the short-drop disc.",
+      "note": "Exact proposed product instructions. Keep the pendant separate from the track and follow its supplied mounting system.",
+      "source": "https://www.ikea.com/us/en/assembly_instructions/nymane-led-pendant-lamp-wireless-dimmable-white-spectrum-white__AA-2271446-2-2.pdf"
+    },
+    "cob": {
+      "title": "RibbonFlex Pro 24V white COB tape",
+      "publisher": "Armacost Lighting",
+      "type": "Product reference \u00b7 PDF",
+      "url": "https://files.plytix.com/api/v1.1/file/public_files/pim/assets/4f/83/3a/5f/5f3a834f4ec13a1b7c75a3f8/texts/4c/09/a6/68/68a6094ccdd28a9aa286d8c3/RibbonFlex-Pro-24V-White-COB-Data-Sheet.pdf",
+      "description": "Check the tape specifications and cut increments against the shelf-by-shelf cut schedule before cutting either reel.",
+      "note": "Exact proposed tape family. Select item 171130, 24V / 2700K / 165 lm/ft; the document covers multiple variants.",
+      "source": "https://files.plytix.com/api/v1.1/file/public_files/pim/assets/4f/83/3a/5f/5f3a834f4ec13a1b7c75a3f8/texts/4c/09/a6/68/68a6094ccdd28a9aa286d8c3/RibbonFlex-Pro-24V-White-COB-Data-Sheet.pdf"
+    },
+    "controller": {
+      "title": "SR-MT1029-DIM wiring and commissioning",
+      "publisher": "Sunricher",
+      "type": "Product manual \u00b7 PDF",
+      "url": "https://www.sunricher.com/media/resources/manual/SR-MT1029-DIM%20instruction.pdf",
+      "description": "Read the controller wiring, pairing and reset procedure before prototyping one complete shelf branch.",
+      "note": "Exact candidate controller manual. DIRIGERA commissioning and the longest PWM lead remain prototype checks.",
+      "source": "https://www.sunricher.com/media/resources/manual/SR-MT1029-DIM%20instruction.pdf"
+    },
+    "hub": {
+      "title": "Current DIRIGERA setup and support",
+      "publisher": "IKEA",
+      "type": "Guide",
+      "url": "https://www.ikea.com/us/en/customer-service/product-support/smart-home-dirigera-hub/",
+      "description": "Use the current hub support instructions alongside the video when setting up rooms, controls and scenes.",
+      "note": "Current manufacturer guidance. Validate our third-party Matter controller separately.",
+      "source": "https://www.ikea.com/us/en/customer-service/product-support/smart-home-dirigera-hub/"
+    },
+    "satco": {
+      "title": "SATCO TK348 track documentation",
+      "publisher": "SATCO",
+      "type": "Guide",
+      "url": "https://www.satco.com/products/TK348",
+      "description": "Open the manufacturer Documents section for the exact track instructions, then check the TP146 L connector and TH315 heads linked in the component cards.",
+      "note": "Exact proposed track component; the Home Depot and This Old House tutorials are general technique.",
+      "source": "https://www.satco.com/products/TK348"
+    }
+  },
+  "proposals": {
+    "proposal-flush": [
+      "track",
+      "fixture"
+    ],
+    "proposal-pendant": [
+      "track",
+      "ikea",
+      "nymane",
+      "home-track",
+      "hub"
+    ],
+    "proposal-l-track": [
+      "track",
+      "ikea",
+      "nymane",
+      "satco",
+      "home-track",
+      "hub"
+    ],
+    "proposal-shelves": [
+      "connect",
+      "driver",
+      "polarity",
+      "ikea",
+      "cob",
+      "controller",
+      "hub"
+    ],
+    "lighting": [
+      "ikea",
+      "track",
+      "fixture",
+      "nymane",
+      "hub"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "sheet_inches": [
+    96,
+    48
+  ],
+  "kerf_inches": 0.125,
+  "status": "planning nest; actual size, veneer grain, edge trimming and wall scribe must be verified",
+  "parts": [
+    {
+      "label": "Back face",
+      "x": 0,
+      "y": 0,
+      "length": 95.25,
+      "width": 16.25,
+      "kind": "face"
+    },
+    {
+      "label": "Return face",
+      "x": 0,
+      "y": 16.375,
+      "length": 54.25,
+      "width": 16.25,
+      "kind": "face"
+    },
+    {
+      "label": "Back underside front",
+      "x": 0,
+      "y": 32.75,
+      "length": 95.25,
+      "width": 2.5,
+      "kind": "strip"
+    },
+    {
+      "label": "Back underside rear",
+      "x": 0,
+      "y": 35.375,
+      "length": 95.25,
+      "width": 2.5,
+      "kind": "strip"
+    },
+    {
+      "label": "Return underside front",
+      "x": 0,
+      "y": 38,
+      "length": 54.25,
+      "width": 2.5,
+      "kind": "strip"
+    },
+    {
+      "label": "Return underside rear",
+      "x": 0,
+      "y": 40.625,
+      "length": 54.25,
+      "width": 2.5,
+      "kind": "strip"
+    },
+    {
+      "label": "Fixing block 1",
+      "x": 54.375,
+      "y": 38,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 2",
+      "x": 65.75,
+      "y": 38,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 3",
+      "x": 77.125,
+      "y": 38,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 4",
+      "x": 54.375,
+      "y": 40.625,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 5",
+      "x": 65.75,
+      "y": 40.625,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 6",
+      "x": 77.125,
+      "y": 40.625,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 7",
+      "x": 54.375,
+      "y": 16.375,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Fixing block 8",
+      "x": 54.375,
+      "y": 19,
+      "length": 11.25,
+      "width": 2.5,
+      "kind": "block"
+    },
+    {
+      "label": "Reserved back toe kick",
+      "x": 0,
+      "y": 43.25,
+      "length": 78,
+      "width": 4.5,
+      "kind": "toe"
+    }
+  ],
+  "bounds_and_overlap_checks": "15 parts all within sheet; no overlaps",
+  "toe_kick_sources": "One 78-inch back strip reserved here. Two other long fronts and returns reserved from bench/panel sheets; full bench nesting pending."
+}

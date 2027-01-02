@@ -1,0 +1,16 @@
+label,x,y,length,width,kind
+Back face,0,0,95.25,16.25,face
+Return face,0,16.375,54.25,16.25,face
+Back underside front,0,32.75,95.25,2.5,strip
+Back underside rear,0,35.375,95.25,2.5,strip
+Return underside front,0,38,54.25,2.5,strip
+Return underside rear,0,40.625,54.25,2.5,strip
+Fixing block 1,54.375,38,11.25,2.5,block
+Fixing block 2,65.75,38,11.25,2.5,block
+Fixing block 3,77.125,38,11.25,2.5,block
+Fixing block 4,54.375,40.625,11.25,2.5,block
+Fixing block 5,65.75,40.625,11.25,2.5,block
+Fixing block 6,77.125,40.625,11.25,2.5,block
+Fixing block 7,54.375,16.375,11.25,2.5,block
+Fixing block 8,54.375,19,11.25,2.5,block
+Reserved back toe kick,0,43.25,78,4.5,toe

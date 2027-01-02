@@ -1,0 +1,323 @@
+{
+  "date": "2026-10-03",
+  "currency": "USD",
+  "scope": "Current-room DIY materials: lower built-ins, bench, shelves, desk and lighting. Entry cabinet, curtains/rods, rug and artwork excluded.",
+  "items": [
+    {
+      "item": "White-oak plywood for lower built-ins",
+      "quantity": "6 sheets",
+      "low": 780,
+      "high": 1639.68,
+      "note": "Five cases, bench and shared tops; $130\u2013273.28/sheet benchmarks with different grades/core selections.",
+      "url": "https://metroplywood.com/products/4x8-domestic-white-oak",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "White-oak plywood for laminated shelves",
+      "quantity": "2 sheets",
+      "low": 260,
+      "high": 546.56,
+      "note": "20 layers for ten shelves, ~55.55 ft\u00b2 of core. Separate from the six lower-system sheets.",
+      "url": "https://metroplywood.com/products/4x8-domestic-white-oak",
+      "group": "materials",
+      "section": "Shelving"
+    },
+    {
+      "item": "Utility plywood, \u00be\u2033",
+      "quantity": "1 sheet",
+      "low": 82,
+      "high": 119,
+      "note": "Mounting rails and concealed structural parts.",
+      "url": "https://metroplywood.com/products/4x8-domestic-maple",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Drawer plywood, \u00bd\u2033",
+      "quantity": "1 sheet",
+      "low": 32,
+      "high": 85,
+      "note": "Five tall-case drawer boxes; one sheet purchasing allowance.",
+      "url": "https://metroplywood.com/products/4x8-white-birch-c2",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Drawer-bottom plywood, \u00bc\u2033",
+      "quantity": "1 sheet",
+      "low": 21,
+      "high": 55,
+      "note": "Thin bottoms; tall cases remain open-backed.",
+      "url": "https://metroplywood.com/products/4x8-white-birch-c2",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Solid oak posts and shelf edges",
+      "quantity": "8\u201312 rough board feet",
+      "low": 150,
+      "high": 250,
+      "note": "Includes waste/milling allowance; 6/4 stock to yield 1\u2033 posts. Price allowance, not a quote.",
+      "url": "https://www.woodworkerssource.com/white-oak.html",
+      "group": "materials",
+      "section": "Shelving"
+    },
+    {
+      "item": "Case edge veneer",
+      "quantity": "~250 linear feet",
+      "low": 125,
+      "high": 175,
+      "note": "Thicker veneer allowance. 1 mm benchmark differs from modeled 1/32\u2033; reconcile before machining.",
+      "url": "https://wurthlac.com/product/1095/Solid-Wood-Edgebanding-White-Oak-1mm-Thick-7-8-x-328-Roll",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Soft-close hinges with mounting plates",
+      "quantity": "14 pairs / 28 hinges",
+      "low": 226.66,
+      "high": 251.86,
+      "note": "14 doors: ten tall-case doors plus four bench doors. Final plate/boring must suit overlay.",
+      "url": "https://www.rockler.com/blumreg-110deg-soft-close-blumotion-clip-top-overlay-hinges-for-frameless-cabinets-hinges",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Tall-case drawer slides",
+      "quantity": "5 pairs, 14\u2033",
+      "low": 120,
+      "high": 120,
+      "note": "KV8450FM budget candidate. B/R box widths are below the 24\u2033 recommended maximum; physical fit remains to confirm.",
+      "url": "https://www.wurthmachinery.com/DRAKN84004.html",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Brass-color pulls",
+      "quantity": "10 two-packs / 20 pulls",
+      "low": 100,
+      "high": 100,
+      "note": "19 used: five drawers + 14 doors; one spare. Brass-plated steel.",
+      "url": "https://www.ikea.com/us/en/p/bagganaes-handle-brass-color-00338407/",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Stylized shelf brackets",
+      "quantity": "17 brackets",
+      "low": 200,
+      "high": 400,
+      "note": "Reduced planning allowance (~$12\u201324 each), following user direction. Final bracket selection/load capacity still to confirm; no custom-metal fabrication premium.",
+      "url": "",
+      "group": "materials",
+      "section": "Shelving"
+    },
+    {
+      "item": "Fasteners, packing, anchoring and cable covers",
+      "quantity": "1 lot",
+      "low": 100,
+      "high": 200,
+      "note": "Allowance; actual studs/blocking determine fixing details. Lighting grommets are counted in lighting, not here.",
+      "url": "",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Wood finishing and assembly consumables",
+      "quantity": "1 lot",
+      "low": 275,
+      "high": 400,
+      "note": "Polyurethane, glue, abrasives and applicators shared across cases, shelves and desk; counted once.",
+      "url": "https://www.homedepot.com/b/Paint-Wood-Finishes-Polyurethane-Wood-Finish/Varathane/1-Gallon/N-5yc1vZaqstZ641Z1z1dquo",
+      "group": "materials",
+      "section": "Paint and shared supplies"
+    },
+    {
+      "item": "Raw single slab for the desk",
+      "quantity": "1 slab yielding 72\u2033 \u00d7 36\u2033",
+      "low": 400,
+      "high": 400,
+      "note": "User-confirmed slab price: $400. Photograph species and final 72\u2033 \u00d7 36\u2033 yield remain to confirm; machining and any delivery are separate.",
+      "url": "",
+      "group": "materials",
+      "section": "Desk"
+    },
+    {
+      "item": "Standing desk base",
+      "quantity": "1 frame",
+      "low": 0,
+      "high": 0,
+      "note": "Already owned, confirmed by the user. No new frame purchase; verify slab mounting and capacity.",
+      "url": "",
+      "group": "materials",
+      "section": "Desk"
+    },
+    {
+      "item": "Matter room lighting package",
+      "quantity": "1 complete system",
+      "low": 978.79,
+      "high": 1188.79,
+      "note": "Ceiling/pendant, shelf LEDs, two shelf controllers, two E26 bulbs, four controls and one shared hub. Sconce bodies and electrician excluded.",
+      "url": "lighting.html#pendant-budget",
+      "group": "materials",
+      "section": "Lighting"
+    },
+    {
+      "item": "Brass plug-in sconce bodies and vertical cord runners",
+      "quantity": "2 fixtures",
+      "low": 200,
+      "high": 500,
+      "note": "Selection allowance; require E26 sockets and suitable plug-in fixtures. Bulbs already included above.",
+      "url": "",
+      "group": "materials",
+      "section": "Lighting"
+    },
+    {
+      "item": "Paint and preparation materials",
+      "quantity": "1 room",
+      "low": 200,
+      "high": 200,
+      "note": "User-directed $200 allowance for room paint and preparation supplies.",
+      "url": "",
+      "group": "materials",
+      "section": "Paint and shared supplies"
+    },
+    {
+      "item": "Custom bench cushion",
+      "quantity": "51\u2033 \u00d7 16\u00bd\u2033",
+      "low": 200,
+      "high": 350,
+      "note": "Custom foam/fabric allowance retained at $200\u2013350 for the revised 51\u2033 \u00d7 16\u00bd\u2033 cushion until a quote is obtained.",
+      "url": "https://www.cushionsource.com/product/bench-cushion-custom",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Bench pillows",
+      "quantity": "3 covers + 3 inserts",
+      "low": 65.97,
+      "high": 65.97,
+      "note": "IKEA SANELA $9.99 + FJ\u00c4DRAR $12 each.",
+      "url": "https://www.ikea.com/us/en/cat/decorative-pillows-cushion-covers-10659/",
+      "group": "materials",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Slab flattening and edge profiling",
+      "quantity": "1 slab",
+      "low": 300,
+      "high": 700,
+      "note": "Optional shop-service allowance; DIY labor excluded, finishing materials already above. Five-inch underside chamfer and radii included in scope.",
+      "url": "",
+      "group": "labor",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Electrical installation",
+      "quantity": "4\u20138 hours + small-job allowance",
+      "low": 800,
+      "high": 2000,
+      "note": "Planning allowance, not an electrician quote: ceiling fixture/track replacement and any outlet/feed work. Existing circuit/box must be inspected.",
+      "url": "",
+      "group": "labor",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Cabinet/shelf fabrication and installation",
+      "quantity": "~80\u2013120 hours at $75\u2013125/hour",
+      "low": 6000,
+      "high": 15000,
+      "note": "Optional hired-labor scenario. Includes cabinet assembly, mounting and wood finishing labor; excludes materials, electrical, paint and slab profiling. Rate/hours are planning assumptions. Entry cabinet excluded from this scope.",
+      "url": "",
+      "group": "labor",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Room painting labor",
+      "quantity": "1 small-room job",
+      "low": 800,
+      "high": 2000,
+      "note": "Optional allowance; paint supplies already above. Scope/preparation determine actual quote.",
+      "url": "",
+      "group": "labor",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "Floor refinishing",
+      "quantity": "~146 ft\u00b2, small-job minimum",
+      "low": 1000,
+      "high": 2000,
+      "note": "Optional only. Retain current floor for $0 in baseline; supplier $3\u20138/ft\u00b2 is not a guaranteed small-room quote.",
+      "url": "https://9builders.com/hardwood-floor-refinishing-cost-bay-area/",
+      "group": "optional",
+      "section": "Built-ins and bench"
+    },
+    {
+      "item": "New Herman Miller Embody",
+      "quantity": "1 chair",
+      "low": 2090,
+      "high": 2565,
+      "note": "Elective upgrade; budget defaults to reusing a chair. Electronics and existing HVAC also retained.",
+      "url": "https://store.hermanmiller.com/office-chairs-ergonomic-chairs/embody-chair/100147351.html?lang=en_US&sku=100147351",
+      "group": "optional",
+      "section": "Built-ins and bench"
+    }
+  ],
+  "materials": [
+    4516.42,
+    7046.86
+  ],
+  "tax_illustration_rate": 0.1,
+  "tax": [
+    451.64,
+    704.69
+  ],
+  "freight": [
+    250,
+    750
+  ],
+  "contingency_rate": 0.15,
+  "contingency": [
+    782.71,
+    1275.23
+  ],
+  "funded_diy": [
+    6000.77,
+    9776.78
+  ],
+  "notes": [
+    "Tax is a 10% illustration, not a location-specific California rate.",
+    "Freight allowance needs a local plywood/slab quote; long-distance slab shipping may exceed it.",
+    "No purchases or contractor quotations. Slab price $400 and owned standing base are user-confirmed.",
+    "No full case backs or separate tall-case tops; shared plywood counters included in six lower-system oak sheets."
+  ],
+  "excluded": [
+    "Entry cabinet and its plywood, two drawer mechanisms, four hinges and four pulls",
+    "Curtains and rods",
+    "Rug",
+    "Artwork, frames and shelf styling"
+  ],
+  "section_totals": {
+    "Built-ins and bench": [
+      1852.63,
+      3161.51
+    ],
+    "Shelving": [
+      610,
+      1196.56
+    ],
+    "Desk": [
+      400,
+      400
+    ],
+    "Lighting": [
+      1178.79,
+      1688.79
+    ],
+    "Paint and shared supplies": [
+      475,
+      600
+    ]
+  }
+}

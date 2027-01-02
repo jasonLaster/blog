@@ -1,0 +1,210 @@
+{
+  "timestamp_basis": "Recorded source-file creation times, America/Los_Angeles. Initial A/B options were recorded together. Ceiling revision uses saved image time; latest controls are documented on its page.",
+  "proposals": [
+    {
+      "key": "proposal-flush",
+      "title": "Integrated flush disc",
+      "status": "Earlier alternative",
+      "time": "2026-10-03T10:26:49-07:00",
+      "phase": "Initial comparison \u00b7 option A",
+      "image": "flush-disc-four-spots.png",
+      "summary": "A central flush diffuser and four adjustable heads in one straight fixture.",
+      "products": [
+        "flush"
+      ],
+      "budget": "Original $200\u2013230 equipment estimate",
+      "intent": "The simplest ceiling connection of the initial alternatives: a broad central diffuser and four spots on one bar. It was considered together with the pendant option, rather than as a separate earlier conversation.",
+      "detail": "The straight fixed bar cannot follow the shelving as an L. The verified product finish is brushed nickel; the office image is an approximate fixture interpretation. The hanging disc became the preferred direction. The original estimate excluded installation, tax and shipping and is retained as historical context, not a current quote."
+    },
+    {
+      "key": "proposal-pendant",
+      "title": "Pendant & straight track",
+      "status": "Earlier version",
+      "time": "2026-10-03T10:26:49-07:00",
+      "phase": "Initial comparison \u00b7 option B",
+      "image": "shallow-pendant-three-spots.png",
+      "summary": "The first hanging-disc study, with a separate straight three-head track.",
+      "products": [
+        "pendant",
+        "straight"
+      ],
+      "budget": "Original $260\u2013340 equipment estimate",
+      "intent": "A broad white pendant supplies the ambient glow while a separate track sits closer to the shelving. This was the preferred aesthetic in the initial A/B comparison.",
+      "detail": "The initial image targeted an 8\u2033 drop beneath the 95\u2033 ceiling and a straight three-head track. Neither the minimum suspension nor the original unified controls was verified. This version is superseded by the shorter pendant and four-head L-track. Its estimate excluded a hub and installation; compare budget scopes rather than treating the later allowance as a like-for-like price increase."
+    },
+    {
+      "key": "proposal-l-track",
+      "title": "Close disc & L-track",
+      "status": "Selected direction",
+      "time": "2026-10-03T11:17:45-07:00",
+      "phase": "Ceiling revision \u00b7 current direction",
+      "image": "office-context-l-track-short-disc.webp",
+      "summary": "A shorter pendant drop, four heads on an L, and the IKEA/Matter control direction.",
+      "products": [
+        "pendant",
+        "track",
+        "return",
+        "joiner",
+        "head",
+        "bulbs",
+        "hub"
+      ],
+      "budget": "$450\u2013530 ceiling equipment including hub",
+      "intent": "Keep the pendant close to the 95\u2033 ceiling and let the track follow the back and right built-ins. The current 5\u20136\u2033 total drop is a target to confirm, not a measured permitted minimum.",
+      "detail": "The four adjustable heads emphasize shelving and working surfaces without aiming at the monitor or seated sightlines. Use one H-style track family. The disc reaches shared scenes through DIRIGERA; GU10 track bulbs use Matter over Thread. Verify the real pendant suspension, bulb/head fit and ceiling-box/raceway plan. Shelf lighting, sconces, remotes, labor and tax are outside the ceiling allowance."
+    },
+    {
+      "key": "proposal-shelves",
+      "title": "Two-zone shelf lighting",
+      "status": "Custom fallback \u00b7 IKEA preferred",
+      "time": "2026-10-03T11:59:33-07:00",
+      "updated": "2026-10-03T12:00:07-07:00",
+      "phase": "Shelf proposal \u00b7 current review",
+      "image": null,
+      "summary": "IKEA is the purchasing default. The continuous-strip custom design remains a fallback pending IKEA shelf-system fit checks.",
+      "products": [
+        "tape",
+        "controller",
+        "supply",
+        "channel",
+        "wire",
+        "hub"
+      ],
+      "budget": "$360\u2013600 shelf hardware allowance",
+      "intent": "Left/back: eight shelves. Right: two long shelves. Dim them separately or together through a shared scene after commissioning.",
+      "detail": "The longest shelf is 60\u215b\u2033, with one 58\u2033 continuous strip. The full native-model schedule, reel cuts, wiring and outstanding tests are below. Product photos show the proposed components; candidate listings do not establish compatibility."
+    }
+  ],
+  "products": {
+    "tape": {
+      "name": "RibbonFlex Pro COB tape",
+      "qty": "2 \u00d7 5m reels",
+      "maker": "Armacost Lighting",
+      "image": "https://www.armacostlighting.com/cdn/shop/files/white-cob-led-165lm-1-main.jpg?v=1738090569",
+      "buy": "https://www.armacostlighting.com/products/white-cob-led-light-strip",
+      "technical": "https://files.plytix.com/api/v1.1/file/public_files/pim/assets/4f/83/3a/5f/5f3a834f4ec13a1b7c75a3f8/texts/4c/09/a6/68/68a6094ccdd28a9aa286d8c3/RibbonFlex-Pro-24V-White-COB-Data-Sheet.pdf",
+      "note": "Select item 171130: 24V, 2700K, 165 lm/ft, 5m. The listing covers several outputs and lengths; do not substitute the brighter tape."
+    },
+    "controller": {
+      "name": "SR-MT1029-DIM controller",
+      "qty": "2 \u00b7 one per zone",
+      "maker": "Sunricher",
+      "image": "https://www.sunricher.com/media/catalog/product/cache/1/small_image/600x600/9df78eab33525d08d6e5fb8d27136e95/s/r/sr-mt1029-dim-01.png",
+      "buy": "https://shop.admtech.com.au/Sunricher-SR-MT1029-DIM",
+      "buy_label": "Overseas purchase listing \u00b7 Australia",
+      "technical": "https://www.sunricher.com/media/resources/manual/SR-MT1029-DIM%20instruction.pdf",
+      "manufacturer": "https://www.sunricher.com/matter-thread-dim-led-cv-controller-sr-mt1029-dim.html",
+      "note": "Candidate only. US procurement/compliance, long PWM leads and DIRIGERA commissioning remain unverified. The overseas listing is not a confirmed US buying route."
+    },
+    "supply": {
+      "name": "Standard 24V / 60W supply",
+      "qty": "1 \u00b7 shared DC supply",
+      "maker": "Armacost Lighting",
+      "image": "https://www.armacostlighting.com/cdn/shop/products/60W-24V-Standard-Power-Supply-850600-icon.jpg?v=1768336093",
+      "buy": "https://www.armacostlighting.com/products/standard-led-driver-24v",
+      "note": "Select 60W / 24V, item 850600, plug-in configuration. Final capacity must include both controllers and supply derating. The photo shows the 60W variant."
+    },
+    "channel": {
+      "name": "Recessed aluminum & opal channel",
+      "qty": "10 assemblies \u00b7 about 36ft purchased",
+      "maker": "Armacost Lighting",
+      "image": "https://www.armacostlighting.com/cdn/shop/files/Recess-Mount-Silver.jpg?v=1749061597",
+      "buy": "https://www.armacostlighting.com/products/led-channel-strip-light-diffuser/1000",
+      "buy_label": "Candidate channel listing",
+      "note": "Source photo illustrates the recessed profile. Final extrusion is not selected: verify 0.71\u2033 \u00d7 5/16\u2033 groove fit, lead exits and continuous stock long enough for the 58\u215b\u2033 right-hand runs."
+    },
+    "wire": {
+      "name": "Two-conductor extension cable",
+      "qty": "150ft planning allowance",
+      "maker": "Armacost Lighting",
+      "image": "https://www.armacostlighting.com/cdn/shop/products/2C-18AWG-8m-in-wall-cable_600x.jpg?v=1662040179",
+      "buy": "https://www.armacostlighting.com/products/2c-18awg-in-wall-led-cable",
+      "note": "18AWG branch-cable candidate. Photo shows a shorter retail roll; 150ft is the total allowance, not the photographed package. Confirm jacket diameter against the post chase."
+    },
+    "pendant": {
+      "name": "NYM\u00c5NE 15\u2033 disc pendant",
+      "qty": "1 \u00b7 805.038.32",
+      "maker": "IKEA",
+      "image": "https://www.ikea.com/us/en/images/products/nymane-led-pendant-lamp-wireless-dimmable-white-spectrum-white__1008045_pe826687_s5.jpg",
+      "buy": "https://www.ikea.com/us/en/p/nymane-led-pendant-lamp-wireless-dimmable-white-spectrum-white-80503832/",
+      "technical": "https://www.ikea.com/us/en/assembly_instructions/nymane-led-pendant-lamp-wireless-dimmable-white-spectrum-white__AA-2271446-2-2.pdf",
+      "note": "Integrated broad diffuser. Selected through DIRIGERA bridging. The current short-drop target remains subject to the permitted suspension length."
+    },
+    "hub": {
+      "name": "DIRIGERA hub",
+      "qty": "1 shared room hub \u00b7 505.034.14",
+      "maker": "IKEA",
+      "image": "https://www.ikea.com/us/en/images/products/dirigera-hub-for-smart-products-white-smart__1032017_pe836737_s5.jpg",
+      "buy": "https://www.ikea.com/us/en/p/dirigera-hub-for-smart-products-white-smart-50503414/",
+      "technical": "https://www.ikea.com/us/en/product-guides/ikea-home-smart-system/ikea-matter-compatible-system-pub7ab815e0/",
+      "note": "Already included in the ceiling allowance. Do not count a second hub in the shelf budget; commissioning of the shelf controller is still a prototype check."
+    },
+    "track": {
+      "name": "TK348 four-foot track kit",
+      "qty": "1 \u00b7 rail, feed & three heads",
+      "maker": "SATCO / NUVO",
+      "image": "https://assets.satco.com/media-prod/image/upload/Images-SKU/TK348.jpg",
+      "buy": "https://www.homedepot.com/p/202501619",
+      "technical": "https://www.satco.com/catalog/product/specsheets/TK348",
+      "manufacturer": "https://www.satco.com/products/TK348",
+      "note": "White H-style family. Includes the four-foot rail, floating feed and three matching heads; add the return, joiner and fourth head below."
+    },
+    "return": {
+      "name": "TR118 two-foot return rail",
+      "qty": "1",
+      "maker": "SATCO / NUVO",
+      "image": "https://assets.satco.com/media-prod/image/upload/Images-SKU/TR118.jpg",
+      "buy": "https://www.homedepot.com/p/202501678",
+      "technical": "https://www.satco.com/products/TR118",
+      "note": "The short leg of the proposed L. Keep the same H-style track family."
+    },
+    "joiner": {
+      "name": "TP146 90\u00b0 L connector",
+      "qty": "1",
+      "maker": "SATCO / NUVO",
+      "image": "https://assets.satco.com/media-prod/image/upload/Images-SKU/TP146.jpg",
+      "buy": "https://www.homedepot.com/p/206841093",
+      "technical": "https://www.satco.com/products/TP146",
+      "note": "White, single-circuit H-style connector. Installer to confirm orientation, polarity and feed arrangement."
+    },
+    "head": {
+      "name": "TH315 fourth track head",
+      "qty": "1 additional \u00b7 4 total",
+      "maker": "SATCO / NUVO",
+      "image": null,
+      "buy": "https://www.prolighting.com/satco-nuvo-th315.html",
+      "technical": "https://www.satco.com/catalog/product/specsheets/TH315",
+      "manufacturer": "https://www.satco.com/products/TH315",
+      "note": "GU10 socket. Test one KAJPLATS bulb in the real head for mechanical fit before ordering the complete set."
+    },
+    "bulbs": {
+      "name": "KAJPLATS GU10 bulbs",
+      "qty": "4 \u00b7 806.114.74",
+      "maker": "IKEA",
+      "image": null,
+      "buy": "https://www.ikea.com/us/en/p/kajplats-led-bulb-gu10-517-lm-smart-color-and-white-spectrum-80611474/",
+      "note": "Native Matter-over-Thread bulbs. Confirm bulb/head fit and room scenes; the track itself is conventional mains hardware."
+    },
+    "flush": {
+      "name": "Integrated flush disc & four heads",
+      "qty": "1 \u00b7 HBTF1045R3A-35",
+      "maker": "Hampton Bay / Home Depot",
+      "image": "https://images.thdstatic.com/productImages/ad9c5395-fc8d-4f7f-8916-cb6f96b7a72c/svn/brushed-nickel-hampton-bay-track-lighting-kits-hbtf1045r3a-35-64_600.jpg",
+      "buy": "https://www.homedepot.com/p/318766031",
+      "note": "Historical candidate: brushed nickel finish, straight fixed bar. The room concept approximates the fixture; it cannot make an L."
+    },
+    "straight": {
+      "name": "Retro straight track kit",
+      "qty": "1 \u00b7 814020",
+      "maker": "Hampton Bay / Home Depot",
+      "image": "https://images.thdstatic.com/productImages/fb615b07-894a-4de3-862f-6b58a735697e/svn/white-hampton-bay-track-lighting-kits-814020-64_600.jpg",
+      "buy": "https://www.homedepot.com/p/317249340",
+      "note": "Earlier three-head, four-foot white track candidate. Superseded by the SATCO L-track direction; original bulb/control assumptions were unresolved."
+    }
+  },
+  "procurement_default": {
+    "vendor": "IKEA US",
+    "recorded_date": "2026-10-03",
+    "policy": "IKEA lighting and controls wherever a supported system fits; custom shelf BOM is fallback pending IKEA fit check"
+  }
+}

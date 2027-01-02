@@ -1,0 +1,1 @@
+export function inches(n){if(Math.abs(n*64-Math.round(n*64))>1e-6)return Number(n.toFixed(5))+'″';const sign=n<0?'-':'';let v=Math.round(Math.abs(n)*64),whole=Math.floor(v/64),num=v%64,den=64;while(num&&num%2===0){num/=2;den/=2;}return sign+(whole||!num?whole:'')+(num?(whole?' ':'')+num+'/'+den:'')+'″';}

@@ -1,0 +1,1 @@
+{"name":"office-oak-olive","private":true,"type":"module","scripts":{"render":"rendering/env/bin/python rendering/render.py","build":"node build.mjs"},"dependencies":{"three":"latest","marked":"latest"},"devDependencies":{"esbuild":"latest"}}

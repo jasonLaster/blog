@@ -1,0 +1,16 @@
+group,item,article,quantity,unit,unit_price_low_usd,unit_price_high_usd,extended_low_usd,extended_high_usd,status_notes,purchase_url
+Cabinets,SEKTION/VEDDINGE 30x15x30 two-door,094.648.68,3,combination,172,172,516,516,Verified IKEA list price; includes fronts hinges and interior shelf,https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-2-doors-white-veddinge-white-s09464868/
+Cabinets,SEKTION/VEDDINGE 18x15x30 one-door,094.678.00,1,combination,115,115,115,115,Verified IKEA list price,https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-white-veddinge-white-s09467800/
+Cabinets,SEKTION/VEDDINGE 24x15x30 two-door,894.675.23,1,combination,161,161,161,161,Verified IKEA list price,https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-2-doors-white-veddinge-white-s89467523/
+Installation,SEKTION 84-inch suspension rail,602.615.27,2,rail,20,20,40,40,Verified IKEA list price,https://www.ikea.com/us/en/p/sektion-suspension-rail-galvanized-60261527/
+Installation,SEKTION 4.5-inch legs,905.560.71,10,two-pack,6,6,60,60,Conservative quantity allowance; reconcile against IKEA mounting instructions,https://www.ikea.com/us/en/p/sektion-leg-for-cabinet-90556071/
+Installation,FÖRBÄTTRA matte-white toe kick 84 x 4.5 inches,904.177.54,3,length,40,40,120,120,Planning allowance for cabinet/bench fronts and returns; price checked 17 October 2026; confirm cuts and attachments,https://www.ikea.com/us/en/p/foerbaettra-toekick-matte-white-90417754/
+Installation,Toe-kick attachments and trim allowance,,1,lot,20,50,20,50,Retained allowance for removable attachments; bench cleats and cut-end trim; verify IKEA fittings,
+Hardware,BAGGANAS brass 5.625-inch handles,003.384.07,5,two-pack,10,10,50,50,Nine tall cabinet doors plus one spare; no bench handles,https://www.ikea.com/us/en/p/bagganaes-handle-brass-color-00338407/
+Shelves,LACK white stained oak effect 43.25x10.25,603.835.19,4,shelf,24.99,24.99,99.96,99.96,Oak effect not real veneer; 22 lb max; wall screws separate,https://www.ikea.com/us/en/p/lack-wall-shelf-white-stained-oak-effect-60383519/
+Counter,White oak veneered nominal 3/4-inch 4x8 sheet,,1,sheet,130,220,130,220,"One sheet: two countertop faces, underside strips and fixing blocks; validate kerf/scribe nesting before cuts",https://metroplywood.com/products/4x8-domestic-white-oak
+Counter,Solid white oak 3/4 x 1.5 edging,,1,24-28 linear-foot allowance,60,120,60,120,Budget allowance; includes bench front edge,
+Bench,Paint-grade 3/4-inch plywood,,2,sheet,80,80,160,160,User-directed $80 per sheet allowance; final nesting pending,
+Bench,White primer and paint,,1,lot,25,45,25,45,Budget allowance,
+Bench,51x17x2 seating cushion with cover,,1,cushion,90,180,90,180,Budget allowance; order from final seat measurements,
+Installation,Fasteners shims glue corner cleats and brackets,,1,lot,75,140,75,140,Budget allowance; select for verified wall structure,

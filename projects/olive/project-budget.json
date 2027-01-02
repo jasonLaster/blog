@@ -1,0 +1,417 @@
+{
+  "updated": "2026-10-17",
+  "plan": "Five white IKEA cases, oak-plywood L top with underside offcut buildup, open-cubby connected bench and IKEA FÖRBÄTTRA matte-white toe kicks; track lighting retained",
+  "items": [
+    {
+      "item": "SEKTION/VEDDINGE 30x15x30 two-door",
+      "quantity": "3 combination",
+      "low": 516.0,
+      "high": 516.0,
+      "note": "Verified IKEA list price; includes fronts hinges and interior shelf",
+      "url": "https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-2-doors-white-veddinge-white-s09464868/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Cabinets",
+      "use": "Built-ins",
+      "id": "sektion-veddinge-30x15x30-two-door"
+    },
+    {
+      "item": "SEKTION/VEDDINGE 18x15x30 one-door",
+      "quantity": "1 combination",
+      "low": 115.0,
+      "high": 115.0,
+      "note": "Verified IKEA list price",
+      "url": "https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-white-veddinge-white-s09467800/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Cabinets",
+      "use": "Built-ins",
+      "id": "sektion-veddinge-18x15x30-one-door"
+    },
+    {
+      "item": "SEKTION/VEDDINGE 24x15x30 two-door",
+      "quantity": "1 combination",
+      "low": 161.0,
+      "high": 161.0,
+      "note": "Verified IKEA list price",
+      "url": "https://www.ikea.com/us/en/p/sektion-base-cabinet-with-shelves-2-doors-white-veddinge-white-s89467523/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Cabinets",
+      "use": "Built-ins",
+      "id": "sektion-veddinge-24x15x30-two-door"
+    },
+    {
+      "item": "SEKTION 84-inch suspension rail",
+      "quantity": "2 rail",
+      "low": 40.0,
+      "high": 40.0,
+      "note": "Verified IKEA list price",
+      "url": "https://www.ikea.com/us/en/p/sektion-suspension-rail-galvanized-60261527/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "sektion-84-inch-suspension-rail"
+    },
+    {
+      "item": "SEKTION 4.5-inch legs",
+      "quantity": "10 two-pack",
+      "low": 60.0,
+      "high": 60.0,
+      "note": "Conservative quantity allowance; reconcile against IKEA mounting instructions",
+      "url": "https://www.ikea.com/us/en/p/sektion-leg-for-cabinet-90556071/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "sektion-4-5-inch-legs"
+    },
+    {
+      "item": "FÖRBÄTTRA matte-white toe kick, 84 x 4.5 inches",
+      "quantity": "3 lengths (planning allowance)",
+      "low": 120,
+      "high": 120,
+      "note": "Article 904.177.54; $40 each checked 17 October 2026. Three lengths allow for 78-, 54- and 54.5-inch fronts plus returns; confirm cuts and bench attachments before checkout.",
+      "url": "https://www.ikea.com/us/en/p/foerbaettra-toekick-matte-white-90417754/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "forbattra-matte-white-toe-kick"
+    },
+    {
+      "item": "Toe-kick attachments and trim allowance",
+      "quantity": "1 lot",
+      "low": 20,
+      "high": 50,
+      "note": "Retained $20–50 allowance for compatible removable attachments, bench cleats and cut-end trim. Verify the included IKEA fittings; no extra plywood sheet.",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "toe-kick-attachments-and-trim"
+    },
+    {
+      "item": "BAGGANAS brass 5.625-inch handles",
+      "quantity": "5 two-pack",
+      "low": 50,
+      "high": 50,
+      "note": "Nine tall cabinet doors plus one spare; open bench has no handles",
+      "url": "https://www.ikea.com/us/en/p/bagganaes-handle-brass-color-00338407/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "bagganas-brass-5-625-inch-handles"
+    },
+    {
+      "item": "LACK white stained oak effect 43.25x10.25",
+      "quantity": "4 shelf",
+      "low": 99.96,
+      "high": 99.96,
+      "note": "Oak effect not real veneer; 22 lb max; wall screws separate",
+      "url": "https://www.ikea.com/us/en/p/lack-wall-shelf-white-stained-oak-effect-60383519/",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Ready-made shelves",
+      "use": "Shelving",
+      "id": "lack-white-stained-oak-effect-43-25x10-25"
+    },
+    {
+      "item": "White oak veneered nominal 3/4-inch 4x8 sheet",
+      "quantity": "1 sheet",
+      "low": 130.0,
+      "high": 220.0,
+      "note": "Two top faces plus four underside perimeter strips and eight fixing blocks nest on one sheet; actual kerf, sheet size and scribing require confirmation",
+      "url": "https://metroplywood.com/products/4x8-domestic-white-oak",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Plywood",
+      "use": "Built-ins",
+      "id": "white-oak-veneered-nominal-3-4-inch-4x8-sheet"
+    },
+    {
+      "item": "Solid white oak 3/4 x 1.5 edging",
+      "quantity": "1 24-28 linear-foot allowance",
+      "low": 60.0,
+      "high": 120.0,
+      "note": "Budget allowance; includes bench front edge",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Solid wood & edging",
+      "use": "Built-ins",
+      "id": "solid-white-oak-3-4-x-1-5-edging"
+    },
+    {
+      "item": "Paint-grade 3/4-inch plywood",
+      "quantity": "2 sheet",
+      "low": 160,
+      "high": 160,
+      "note": "User-directed planning allowance: two sheets at $80 each. For open bench and painted panels; final nesting pending. Not a supplier quote.",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Plywood",
+      "use": "Bench",
+      "id": "paint-grade-3-4-inch-plywood"
+    },
+    {
+      "item": "White primer and paint",
+      "quantity": "1 lot",
+      "low": 25.0,
+      "high": 45.0,
+      "note": "Budget allowance",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Finishing & paint",
+      "use": "Bench",
+      "id": "white-primer-and-paint"
+    },
+    {
+      "item": "51x17x2 seating cushion with cover",
+      "quantity": "1 cushion",
+      "low": 90.0,
+      "high": 180.0,
+      "note": "Budget allowance; order from final seat measurements",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Cushion & upholstery",
+      "use": "Bench",
+      "id": "51x17x2-seating-cushion-with-cover"
+    },
+    {
+      "item": "Fasteners shims glue corner cleats and brackets",
+      "quantity": "1 lot",
+      "low": 75.0,
+      "high": 140.0,
+      "note": "Budget allowance; select for verified wall structure Shared built-in/bench installation allowance counted once under Built-ins.",
+      "url": "",
+      "group": "materials",
+      "section": "IKEA furniture, tops, bench and shelves",
+      "category": "Hardware & installation",
+      "use": "Built-ins",
+      "id": "fasteners-shims-glue-corner-cleats-and-brackets"
+    },
+    {
+      "item": "Desk-area disc pendant",
+      "quantity": "1 pendant",
+      "low": 99.99,
+      "high": 99.99,
+      "note": "Carried NYMÅNE pendant allowance. One room pendant over the desk area; no second pendant added.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "desk-disc-pendant"
+    },
+    {
+      "item": "Ceiling L-track hardware",
+      "quantity": "1 L-track set / 4 heads",
+      "low": 140,
+      "high": 190,
+      "note": "Carried SATCO hardware allowance, excluding bulbs. Verify track/feed/head compatibility.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "ceiling-l-track"
+    },
+    {
+      "item": "Ceiling track smart bulbs",
+      "quantity": "4 GU10 bulbs",
+      "low": 39.96,
+      "high": 39.96,
+      "note": "Carried KAJPLATS GU10 estimate: four at $9.99 each; not a refreshed checkout quote.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "ceiling-track-bulbs"
+    },
+    {
+      "item": "Ceiling raceway and mounting materials",
+      "quantity": "1 lot",
+      "low": 30,
+      "high": 60,
+      "note": "Carried materials allowance; electrician labor and box repairs excluded.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "ceiling-mounting"
+    },
+    {
+      "item": "Desk plug-in sconce bodies",
+      "quantity": "2 sconces / pair allowance",
+      "low": 100,
+      "high": 100,
+      "note": "User-directed $100 allowance for the pair; bulbs and cord covers are separate. Exact fixture selection pending.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "desk-sconce-fixtures"
+    },
+    {
+      "item": "Desk sconce cord covers",
+      "quantity": "2 vertical cord runs",
+      "low": 15,
+      "high": 19,
+      "note": "User-directed allowance below $20 total. Not included in sconce bodies or shared materials.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "desk-cord-covers"
+    },
+    {
+      "item": "Desk: smart sconce bulbs",
+      "quantity": "2 E26 bulbs",
+      "low": 25.98,
+      "high": 25.98,
+      "note": "Two KAJPLATS E26 bulbs at the previously recorded $12.99 each. Confirm socket fit and checkout price.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "desk-sconce-bulbs"
+    },
+    {
+      "item": "Shared: hub, remotes and small materials",
+      "quantity": "1 hub + 4 remotes + supplies",
+      "low": 227.95,
+      "high": 287.95,
+      "note": "Carried estimate: DIRIGERA $139.99; four BILRESA remotes $27.96; batteries and small installation materials $60–120. Counted once across the room; no shelf drivers or controllers.",
+      "url": "lighting.html",
+      "group": "materials",
+      "section": "Ceiling and desk lighting",
+      "category": "Lighting & controls",
+      "use": "Lighting",
+      "id": "shared-lighting-controls"
+    },
+    {
+      "item": "Room paint and preparation",
+      "quantity": "1 room",
+      "low": 100,
+      "high": 100,
+      "note": "User-directed allowance. Custom bench/panel paint already in furniture package.",
+      "url": "",
+      "group": "materials",
+      "section": "Room paint",
+      "category": "Finishing & paint",
+      "use": "Room",
+      "id": "room-paint-and-preparation"
+    }
+  ],
+  "materials": [
+    2500.84,
+    2999.84
+  ],
+  "section_totals": {
+    "IKEA furniture, tops, bench and shelves": [
+      1721.96,
+      2076.96
+    ],
+    "Ceiling and desk lighting": [
+      678.88,
+      822.88
+    ],
+    "Room paint": [
+      100,
+      100
+    ]
+  },
+  "notes": [
+    "Other IKEA list prices checked 4 October 2026; FÖRBÄTTRA toe kicks checked 17 October 2026. Lumber and custom materials are allowances.",
+    "Furniture package includes the four shelves and cushion: do not add them again.",
+    "Prior ceiling/sconce/control allowances retained; shelf lighting removed.",
+    "Tax, delivery, hired labor, slab machining and optional upgrades excluded.",
+    "4 October revision: bench doors/hinges/pulls removed; five cases and L-track retained; painted offcut toe kicks replace three purchased plinths. Counter subsequently revised to underside offcut buildup; lighting-control allowance unchanged.",
+    "Counter face is nominal 3/4 inch; underside perimeter offcuts plus solid edging give a nominal 1.5-inch edge. Interior underside is not a full second layer. Fit blocks at cabinet rails/joints and support the corner/seam. Actual stock thickness governs legs and screws.",
+    "Entry cabinet and desktop/slab purchase removed from this working budget by user request. Desk finishing supplies and the polyurethane/abrasives/applicator allowance are excluded. Category and use views regroup the same items; they are not additive budgets.",
+    "4 October: removed polyurethane/abrasives/applicator lot and desk finishing supplies; room paint and preparation reduced to $100.",
+    "Ceiling pendant, L-track, GU10 bulbs and mounting listed separately. Sconce bodies $100 for the pair; cord covers $15–19 total. Shared controls counted once.",
+    "Paint-grade 3/4-inch plywood updated to $80 per sheet, two sheets / $160 total, by user direction.",
+    "17 October purchasing update: add three FÖRBÄTTRA matte-white 84 x 4.5-inch toe kicks, article 904.177.54, $120 total, replacing the earlier painted-offcut faces. Retain the $20–50 attachment/trim allowance for bench fixing and returns. Room renders and geometry remain the dated 4 October design reference; confirm the thinner purchased face and attachments on site."
+  ],
+  "excluded": [
+    "Curtains and rods",
+    "Rug",
+    "Artwork and styling",
+    "Shelf lighting",
+    "New standing desk base",
+    "New chair",
+    "Entry cabinet purchase",
+    "Desktop / slab purchase",
+    "Desk finishing supplies",
+    "Polyurethane / abrasives / applicators"
+  ],
+  "category_totals": {
+    "Cabinets": [
+      792.0,
+      792.0
+    ],
+    "Hardware & installation": [
+      365.0,
+      460.0
+    ],
+    "Ready-made shelves": [
+      99.96,
+      99.96
+    ],
+    "Plywood": [
+      290.0,
+      380.0
+    ],
+    "Solid wood & edging": [
+      60.0,
+      120.0
+    ],
+    "Finishing & paint": [
+      125.0,
+      145.0
+    ],
+    "Cushion & upholstery": [
+      90.0,
+      180.0
+    ],
+    "Lighting & controls": [
+      678.88,
+      822.88
+    ]
+  },
+  "use_totals": {
+    "Built-ins": [
+      1347.0,
+      1592.0
+    ],
+    "Shelving": [
+      99.96,
+      99.96
+    ],
+    "Bench": [
+      275.0,
+      385.0
+    ],
+    "Lighting": [
+      678.88,
+      822.88
+    ],
+    "Room": [
+      100,
+      100
+    ]
+  }
+}

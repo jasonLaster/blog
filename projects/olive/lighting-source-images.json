@@ -1,0 +1,30 @@
+{
+  "bar": {
+    "url": "https://www.ikea.com/us/en/p/mittled-led-kitchen-cntrtp-lighting-strip-dimmable-white-10455434/",
+    "image": "https://www.ikea.com/us/en/images/products/mittled-led-kitchen-cntrtp-lighting-strip-dimmable-white__0869934_pe781529_s5.jpg"
+  },
+  "driver": {
+    "url": "https://www.ikea.com/us/en/p/tradfri-driver-for-wireless-control-smart-gray-60342661/",
+    "image": "https://www.ikea.com/us/en/images/products/tradfri-driver-for-wireless-control-smart-gray__0625253_pe692161_s5.jpg"
+  },
+  "cord": {
+    "url": "https://www.ikea.com/us/en/p/vagdal-connection-cord-white-70463600/",
+    "image": "https://www.ikea.com/us/en/images/products/vagdal-connection-cord-white__0869948_pe781542_s5.jpg"
+  },
+  "remote": {
+    "url": "https://www.ikea.com/us/en/p/bilresa-remote-control-white-smart-dual-button-80617876/",
+    "image": "https://www.ikea.com/us/en/images/products/bilresa-remote-control-white-smart-dual-button__1402959_pe969197_s5.jpg"
+  },
+  "gu10": {
+    "url": "https://www.ikea.com/us/en/p/kajplats-led-bulb-gu10-517-lm-smart-color-and-white-spectrum-80611474/",
+    "image": "https://www.ikea.com/us/en/images/products/kajplats-led-bulb-gu10-517-lm-smart-color-and-white-spectrum__1452542_pe991066_s5.jpg"
+  },
+  "e26": {
+    "url": "https://www.ikea.com/us/en/p/kajplats-led-bulb-e26-1100-lumen-smart-color-and-white-spectrum-globe-opal-30611462/",
+    "image": "https://www.ikea.com/us/en/images/products/kajplats-led-bulb-e26-1100-lumen-smart-color-and-white-spectrum-globe-opal__1452549_pe991078_s5.jpg"
+  },
+  "ac": {
+    "url": "https://www.ikea.com/us/en/p/ansluta-power-supply-cord-30121411/",
+    "image": "https://www.ikea.com/us/en/images/products/ansluta-power-supply-cord__1087232_pe860649_s5.jpg"
+  }
+}
