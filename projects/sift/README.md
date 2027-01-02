@@ -21,6 +21,22 @@ The SQLite views `x_posts`, `research`, `tweet_labels` and `youtube_entries` exp
 
 The collector in `scripts/youtube/import.js` uses the signed-in T3 browser and takes an absolute path to the ignored `data/youtube` folder. It writes a fresh timestamped capture under that directory. It runs the adjacent normalization and verification scripts in that capture. Check `coverage.json` for gaps before promoting a capture. Retain the previous export until the next sync verifies. A valid import includes `index.json` and the corresponding `playlists/<id>.json` files, including unavailable positions. No video files are downloaded.
 
+To repeat the import, open a T3 thread in `projects/sift` and run this in `functions.exec`. Keep the preview tab visible so YouTube can render the full playlist grid. The collector closes its tab when it finishes.
+
+```js
+const setup = await tools.exec_command({
+  cmd: "umask 077 && git check-ignore -q data/youtube/library.json && mkdir -p data/youtube && cd data/youtube && pwd -P",
+});
+if (setup.exit_code !== 0) throw Error("Check the Sift directory and Git ignore rules");
+const source = await tools.exec_command({
+  cmd: "cat scripts/youtube/import.js",
+  max_output_tokens: 15000,
+});
+if (source.exit_code !== 0) throw Error("Cannot read the YouTube collector");
+const collect = eval(source.output);
+text(await collect(tools, setup.output.trim()));
+```
+
 ## Using the library
 
 Choose a collection on the left, or use the menu button on narrow screens. Search by name, handle, words, quoted phrase, post ID, or research text. Use **/** to focus search, **J** or **K** to move through results and **Esc** to leave reading view. All posts combines the available collections and removes duplicates by original post ID. Topic categories use keyword matches and can overlap.

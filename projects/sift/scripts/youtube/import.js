@@ -274,7 +274,8 @@
   const { tabId } = await t("preview_open", {
     url,
     reuseExistingTab: false,
-    open: false,
+    // YouTube can leave the playlist grid unrendered in a background tab.
+    open: true,
   });
   if (!tabId) throw Error("No tab");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
